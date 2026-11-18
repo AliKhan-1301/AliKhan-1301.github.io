@@ -133,6 +133,10 @@ section.s { padding-block: 110px; border-top: 1px solid var(--line); }
 .dual p { font-size: 14.5px; color: var(--ivory); }
 .case .out { font: italic 400 1.1rem/1.4 var(--serif); color: var(--gold-2); border-top: 1px solid var(--line); padding-top: 14px; }
 
+.case.play { color: inherit; text-decoration: none; }
+.case.play .go { font: 600 14px var(--sans); color: var(--gold-2); }
+.case.play:hover .go { text-decoration: underline; text-underline-offset: 4px; }
+
 /* attention */
 .attn { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
 .attn .bars .row { grid-template-columns: 170px 1fr 56px; }
@@ -349,6 +353,28 @@ footer .wrap { padding-block: 22px 30px; display: flex; flex-wrap: wrap; gap: 6p
         <p class="attn-read" id="attn-read"></p>
         <p class="privacy">Measured only in your browser, from what was on your screen. Nothing is stored or sent.</p>
       </div>
+    </div>
+  </div></section>
+
+  <section class="s g" aria-labelledby="play-h" data-attn="The playground"><div class="wrap">
+    <div class="s-head">
+      <p class="kick">Playground</p>
+      <h2 id="play-h">The same CV, <em>built two more ways.</em></h2>
+      <p class="lead">For the curious. Both run live in your browser.</p>
+    </div>
+    <div class="cases">
+      <a class="case play" href="./db/">
+        <p class="tag">ali.db · real SQL engine</p>
+        <h3>Query him like a database</h3>
+        <p class="lead" style="font-size:15px">Nine tables built from his CV. Click plain-English questions and get plain answers, or write your own SQL and collect analyst badges.</p>
+        <span class="go">Open ali.db →</span>
+      </a>
+      <a class="case play" href="./terminal/">
+        <p class="tag">AKHN · market terminal</p>
+        <h3>Trade him on a terminal</h3>
+        <p class="lead" style="font-size:15px">A career chart, a news wire, a live hypothesis test and an order ticket to hire him. Keyboard shortcuts included.</p>
+        <span class="go">Open the terminal →</span>
+      </a>
     </div>
   </div></section>
 

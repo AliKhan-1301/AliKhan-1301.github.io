@@ -15,9 +15,16 @@ This site merges two things most analysts keep apart: how people think, and what
 - **Case files.** Each project read twice: once for the human question, once for the data question.
 - **Your attention, measured.** Seconds each section spent on your screen, computed in your browser. Nothing is stored or sent.
 
+## Playground
+
+The same CV, built two more ways:
+
+- [`/db`](https://alikhan-1301.github.io/db/): **ali.db**, the CV as nine tables in a real SQL engine ([AlaSQL](https://github.com/AlaSQL/alasql), loaded with a subresource integrity hash). Plain-English questions for non-SQL visitors, a query editor for everyone else.
+- [`/terminal`](https://alikhan-1301.github.io/terminal/): **AKHN**, the CV as a market terminal with a career chart, news wire, hypothesis test and hire order ticket.
+
 ## Tech
 
-One static `index.html`: HTML, CSS and plain JavaScript, with no build step, no dependencies and no tracking. Fonts come from Google Fonts. It respects `prefers-reduced-motion` and works from 320px phones to wide desktops.
+Static HTML, CSS and plain JavaScript, with no build step and no tracking. The main page and the terminal have no dependencies; ali.db loads one pinned SQL library. Fonts come from Google Fonts. It respects `prefers-reduced-motion` and works from 320px phones to wide desktops.
 
 Run it locally by opening `index.html` in a browser.
 

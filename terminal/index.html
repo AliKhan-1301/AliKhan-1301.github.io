@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Ali Khan as a market terminal: trade AKHN, chart his career, run a hypothesis test, catch a fake correlation and stage a hire order.">
+<meta name="theme-color" content="#06080b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AKHN Terminal · Ali Khan, Business & Data Analyst">
+<meta property="og:description" content="Ali Khan as a market terminal: trade AKHN, chart his career, run a hypothesis test, catch a fake correlation and stage a hire order.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080b18'/%3E%3Cpath d='M6 32 Q32 8 58 32 Q32 56 6 32Z' fill='none' stroke='%23d6b25e' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23d6b25e'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23080b18'/%3E%3C/svg%3E">
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>AKHN Terminal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Condensed:wght@500;700&display=swap">
+<style>
+/* Layout: a market terminal. Ticker bar, tape, function keys, a grid of panels (DES, GP, HYPO, LAB, CASE, WIRE, HIRE)
+   and a command line fixed at the bottom. Single dark look by choice: a terminal is dark in any theme. */
+:root {
+  color-scheme: dark;
+  --bg: #06080b; --panel: #0c1015; --panel-2: #10151c; --line: #1e2630; --fg: #e6e3da; --muted: #7f8a96;
+  --amber: #ffb000; --amber-dim: #5c4200; --green: #36d07e; --red: #ff5d52; --cyan: #62c6f2;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --cond: "IBM Plex Sans Condensed", "Arial Narrow", "Segoe UI", system-ui, sans-serif;
+  --cmd-h: 52px;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 96px); }
+body { background: var(--bg); color: var(--fg); font: 400 14px/1.5 var(--mono); padding-bottom: calc(var(--cmd-h) + env(safe-area-inset-bottom, 0px) + 12px); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+.g { padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3, p { margin: 0; }
+a { color: var(--cyan); }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums; }
+.up { color: var(--green); } .dn { color: var(--red); } .am { color: var(--amber); } .cy { color: var(--cyan); } .mu { color: var(--muted); }
+
+/* top: ticker bar + tape + keys, sticky together */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; padding-block: 8px; font-size: 12px; }
+.bar .brand { background: var(--amber); color: #000; font-weight: 700; padding: 1px 6px; letter-spacing: .06em; }
+.bar .tk { font-weight: 700; }
+.bar .sp { flex: 1; }
+.live::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--green); margin-right: 6px; animation: blink 1.6s steps(2) infinite; }
+@keyframes blink { 50% { opacity: .2; } }
+.tape { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--line); padding-block: 5px; font-size: 12px; }
+.tape-win { overflow: hidden; flex: 1; min-width: 0; mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+.tape-run { display: flex; gap: 32px; width: max-content; animation: tape 40s linear infinite; white-space: nowrap; }
+.tape.paused .tape-run { animation-play-state: paused; }
+@keyframes tape { to { transform: translateX(-50%); } }
+.tape-btn { flex: none; background: none; border: 1px solid var(--line); color: var(--muted); font-size: 11px; padding: 2px 8px; cursor: pointer; min-height: 26px; }
+.keys { display: flex; gap: 6px; overflow-x: auto; padding-block: 7px; border-top: 1px solid var(--line); scrollbar-width: none; }
+.keys button { flex: none; display: inline-flex; gap: 7px; align-items: center; background: var(--panel-2); border: 1px solid var(--line); padding: 6px 10px; cursor: pointer; font-size: 12px; min-height: 34px; transition: transform .12s, border-color .12s, background .12s; }
+.keys button b { background: var(--amber); color: #000; padding: 0 5px; font-weight: 700; }
+.keys button:hover { border-color: var(--amber); transform: translateY(-1px); }
+.keys button:active { transform: translateY(1px); }
+.keys button[aria-current="true"] { border-color: var(--amber); background: #1a1405; }
+
+/* panels */
+.grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 10px; padding-block: 12px; max-width: 1480px; margin: 0 auto; }
+.pn { grid-column: span 12; background: var(--panel); border: 1px solid var(--line); min-width: 0; display: flex; flex-direction: column; transition: border-color .2s, box-shadow .2s; }
+.pn.active { border-color: var(--amber); box-shadow: 0 0 0 1px var(--amber), 0 0 40px -12px rgba(255, 176, 0, .35); }
+.ph { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 7px 12px; border-bottom: 1px solid var(--line); background: var(--panel-2); font-size: 12px; }
+.ph h2 { font: 700 12px var(--mono); letter-spacing: .08em; }
+.ph h2 .fk { background: var(--amber); color: #000; padding: 0 5px; margin-right: 8px; }
+.ph .sp { flex: 1; }
+.pb { padding: 14px; display: grid; gap: 14px; align-content: start; min-width: 0; }
+@media (min-width: 1100px) {
+  .s-des { grid-column: span 5; } .s-gp { grid-column: span 7; }
+  .s-hypo { grid-column: span 7; } .s-lab { grid-column: span 5; }
+  .s-case { grid-column: span 8; } .s-wire { grid-column: span 4; }
+}
+.seg { display: inline-flex; border: 1px solid var(--line); }
+.seg button { background: none; border: 0; padding: 3px 9px; cursor: pointer; font-size: 11px; color: var(--muted); min-height: 26px; }
+.seg button[aria-pressed="true"] { background: var(--amber); color: #000; font-weight: 700; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 8px 14px; background: none; border: 1px solid var(--amber); color: var(--amber); cursor: pointer; font-weight: 700; font-size: 12px; letter-spacing: .06em; text-decoration: none; transition: transform .12s, background .12s, color .12s; }
+.btn:hover { transform: translateY(-1px); background: #1a1405; }
+.btn:active { transform: translateY(1px); }
+.btn.fill { background: var(--amber); color: #000; }
+.btn.fill:hover { background: #ffc233; }
+.btn:disabled { opacity: .5; cursor: progress; transform: none; }
+
+/* DES */
+.name { font: 700 clamp(2.6rem, 6vw, 4.4rem)/.9 var(--cond); letter-spacing: -.01em; }
+.name small { display: block; font: 500 .9rem var(--mono); color: var(--amber); letter-spacing: .14em; margin-top: 8px; }
+.kv { display: grid; grid-template-columns: 118px 1fr; border-top: 1px solid var(--line); }
+.kv dt, .kv dd { margin: 0; padding: 6px 0; border-bottom: 1px dashed var(--line); font-size: 12.5px; }
+.kv dt { color: var(--muted); letter-spacing: .06em; }
+.note { border-left: 2px solid var(--amber); padding: 4px 0 4px 12px; font: 500 1.05rem/1.4 var(--cond); }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.stats div { background: var(--panel); padding: 8px 10px; display: grid; gap: 1px; transition: background .15s; }
+.stats div:hover { background: var(--panel-2); }
+.stats b { font: 700 1.25rem var(--cond); color: var(--amber); }
+.stats span { font-size: 11px; color: var(--muted); line-height: 1.3; }
+
+/* GP chart */
+.px { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
+.px b { font: 700 2.4rem/1 var(--cond); }
+.chart { width: 100%; height: auto; display: block; }
+.chart text { font: 400 10px var(--mono); fill: var(--muted); }
+.chart .mk { cursor: pointer; }
+.chart .mk circle { transition: r .12s; }
+.chart .mk:hover circle, .chart .mk:focus circle, .chart .mk.sel circle { r: 6.5; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 11px; color: var(--muted); }
+.legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+.readout { border: 1px solid var(--line); background: var(--panel-2); padding: 8px 10px; font-size: 12.5px; min-height: 3.4em; }
+
+/* HYPO */
+.hy { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.exl { display: grid; border-top: 1px solid var(--line); }
+.exr { display: grid; grid-template-columns: 22px 1fr auto auto; gap: 8px; align-items: center; padding: 5px 0; border-bottom: 1px dashed var(--line); font-size: 12px; transition: background .15s; }
+.exr:hover { background: var(--panel-2); }
+.exr .l { color: var(--muted); }
+.exr .w { color: var(--muted); font-size: 11px; }
+.exr button { background: none; border: 1px solid var(--line); color: var(--muted); font-size: 11px; padding: 3px 8px; cursor: pointer; min-height: 30px; min-width: 72px; transition: transform .1s; }
+.exr button:active { transform: scale(.96); }
+.exr.on .l, .exr.on .w { color: var(--green); }
+.exr.on button { border-color: var(--green); color: var(--green); }
+.exr .t b { color: var(--fg); }
+.exr.flash { animation: flash .5s; }
+@keyframes flash { from { background: rgba(54, 208, 126, .25); } }
+.pv { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; }
+.pv b { font: 700 2.4rem/1 var(--cond); }
+.chip { font-weight: 700; font-size: 11px; letter-spacing: .1em; padding: 3px 8px; border: 1px solid var(--amber); color: var(--amber); }
+.rejected .chip { background: var(--red); border-color: var(--red); color: #000; }
+.claim { font: 500 1rem/1.35 var(--cond); }
+.claim s { text-decoration-color: transparent; transition: text-decoration-color .6s; }
+.rejected .claim s { text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+.curve { width: 100%; height: auto; display: block; }
+.curve text { font: 400 9.5px var(--mono); fill: var(--muted); }
+
+/* LAB */
+.lab-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.lab-stats div { background: var(--panel); padding: 8px 10px; display: grid; }
+.lab-stats b { font: 700 1.4rem var(--cond); }
+.lab-stats span { font-size: 11px; color: var(--muted); }
+.lab-stats .warn b { color: var(--amber); }
+.walks { width: 100%; height: auto; display: block; background: var(--panel-2); border: 1px solid var(--line); }
+
+/* CASE */
+.cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.cs { border: 1px solid var(--line); background: var(--panel-2); padding: 12px; display: grid; gap: 10px; align-content: start; transition: transform .15s, border-color .15s; min-width: 0; }
+.cs:hover { transform: translateY(-2px); border-color: var(--muted); }
+.cs .rt { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); }
+.cs .rt b { font-size: 12px; letter-spacing: .1em; padding: 1px 6px; }
+.cs h3 { font: 700 1.15rem/1.2 var(--cond); }
+.cs ul { margin: 0; padding-left: 16px; display: grid; gap: 3px; font-size: 12px; color: var(--muted); }
+.bars { display: grid; gap: 4px; font-size: 11px; }
+.bars div { display: grid; grid-template-columns: 58px 1fr 38px; gap: 6px; align-items: center; }
+.bars i { height: 9px; background: var(--line); }
+.bars .hot i { background: var(--red); }
+.bars em { font-style: normal; text-align: right; }
+.ratios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.ratios div { border: 1px solid var(--line); padding: 6px; display: grid; }
+.ratios b { font: 700 1.1rem var(--cond); color: var(--amber); }
+.ratios span { font-size: 10px; color: var(--muted); }
+
+/* WIRE */
+.wire details { border-bottom: 1px dashed var(--line); }
+.wire summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 44px 1fr; gap: 8px; padding: 7px 0; font-size: 12px; transition: background .15s; }
+.wire summary::-webkit-details-marker { display: none; }
+.wire summary:hover { background: var(--panel-2); }
+.wire summary .d { color: var(--amber); }
+.wire summary .h { font-weight: 500; text-transform: uppercase; letter-spacing: .02em; }
+.wire details[open] summary .h { color: var(--amber); }
+.wire p { padding: 0 0 10px 52px; color: var(--muted); font-size: 12px; }
+
+/* HIRE */
+.ticket { display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; }
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.form .full { grid-column: 1 / -1; }
+.form label { display: grid; gap: 4px; font-size: 11px; color: var(--muted); letter-spacing: .06em; }
+.form input, .form select, .form textarea { background: var(--bg); border: 1px solid var(--line); padding: 8px 10px; color: var(--fg); min-height: 40px; font-size: 13px; }
+.form textarea { min-height: 70px; resize: vertical; }
+.form input:focus, .form select:focus, .form textarea:focus { outline: none; border-color: var(--amber); }
+.side { display: flex; gap: 0; }
+.side span { padding: 8px 14px; font-weight: 700; font-size: 12px; border: 1px solid var(--line); }
+.side .buy { background: var(--green); color: #000; border-color: var(--green); }
+.side .sell { color: var(--muted); text-decoration: line-through; }
+.staged { border: 1px solid var(--line); background: var(--panel-2); padding: 12px; display: grid; gap: 10px; align-content: start; }
+.staged pre { margin: 0; white-space: pre-wrap; word-break: break-word; font-size: 12px; color: var(--fg); min-height: 8em; }
+.staged .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.mail { font-weight: 700; color: var(--amber); user-select: all; word-break: break-all; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* command line */
+.cmd { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; background: #000; border-top: 1px solid var(--amber); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.cmd form { display: flex; align-items: center; gap: 10px; height: var(--cmd-h); max-width: 1480px; margin: 0 auto; }
+.cmd label { color: var(--amber); font-weight: 700; }
+.cmd input { flex: 1; min-width: 0; background: none; border: 0; color: var(--amber); font-size: 15px; text-transform: uppercase; caret-color: var(--amber); }
+.cmd input:focus { outline: none; }
+.cmd input::placeholder { color: var(--amber-dim); text-transform: none; }
+.cmd .out { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 42%; }
+.cmd .go { background: var(--amber); color: #000; border: 0; font-weight: 700; padding: 6px 12px; cursor: pointer; min-height: 34px; }
+
+footer { max-width: 1480px; margin: 0 auto; padding-block: 6px 12px; font-size: 11px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 18px; justify-content: space-between; }
+
+/* boot, once */
+[data-enter] .pn { animation: boot .5s cubic-bezier(.2,.7,.2,1) backwards; }
+[data-enter] .pn:nth-child(2) { animation-delay: .08s; } [data-enter] .pn:nth-child(3) { animation-delay: .16s; } [data-enter] .pn:nth-child(4) { animation-delay: .24s; }
+@keyframes boot { from { opacity: 0; transform: translateY(8px); } }
+
+@media (max-width: 1099px) { .cases { grid-template-columns: 1fr; } }
+@media (max-width: 760px) {
+  .hy, .ticket, .form { grid-template-columns: 1fr; }
+  .cmd .out { display: none; }
+  .bar .hide-sm { display: none; }
+  .top { position: relative; } html { scroll-padding-top: 12px; }
+  .kv { grid-template-columns: 96px 1fr; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="top g">
+  <div class="bar">
+    <a href="../" style="color:var(--muted);text-decoration:none">← Main site</a>
+    <span class="brand">AKX</span>
+    <span class="tk">AKHN <span class="mu">DXB Equity</span></span>
+    <span>ALI KHAN · BUSINESS &amp; DATA ANALYST</span>
+    <span class="live up">AVAILABLE</span>
+    <span class="sp"></span>
+    <span class="hide-sm mu">DUBAI <span id="clock" class="num fg">--:--</span> GST</span>
+    <span class="hide-sm mu">α <span class="am">0.01</span></span>
+  </div>
+  <div class="tape" id="tape">
+    <div class="tape-win" aria-hidden="true"><div class="tape-run" id="tape-run"></div></div>
+    <button class="tape-btn" id="tape-btn" type="button" aria-pressed="false">Pause tape</button>
+  </div>
+  <nav class="keys" id="keys" aria-label="Functions"></nav>
+</div>
+
+<main class="grid g" id="main" data-enter>
+
+  <section class="pn s-des" id="p-des" aria-labelledby="h-des">
+    <div class="ph"><h2 id="h-des" tabindex="-1"><span class="fk">1</span>DES · SECURITY DESCRIPTION</h2><span class="sp"></span><span class="mu">AKHN</span></div>
+    <div class="pb">
+      <h1 class="name">ALI KHAN<small>BUSINESS &amp; DATA ANALYST · DUBAI</small></h1>
+      <p class="note">Sits in the boardroom and the spreadsheet. Has pitched the numbers to investors and watched C-suite buyers push back on them.</p>
+      <dl class="kv">
+        <dt>SECTOR</dt><dd>Business, BI &amp; data analytics</dd>
+        <dt>LISTED</dt><dd>Dubai, UAE · student visa</dd>
+        <dt>STATUS</dt><dd class="up">Available immediately</dd>
+        <dt>TRACK</dt><dd>3 yrs at a HealthTech AI startup (Radoratory)</dd>
+        <dt>EDU</dt><dd>MBA, AI &amp; Business Analytics · Middlesex Dubai · 75%<br>B.Tech CS, Data Science · NIIT University</dd>
+        <dt>STACK</dt><dd>Python · SQL · Power BI · Excel · Tableau · Stata · Capital IQ · Dataiku</dd>
+      </dl>
+      <div class="stats">
+        <div><b>₹1.5 Cr</b><span>seed raise: P&amp;L and deck</span></div>
+        <div><b>10–15</b><span>C-suite demos a month</span></div>
+        <div><b>150+</b><span>leads from 2 conferences</span></div>
+        <div><b>3</b><span>states of buyer interviews</span></div>
+        <div><b>10+</b><span>competitors benchmarked</span></div>
+        <div><b>10,000</b><span>customers in a churn model</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pn s-gp" id="p-gp" aria-labelledby="h-gp">
+    <div class="ph"><h2 id="h-gp" tabindex="-1"><span class="fk">2</span>GP · CAREER INDEX</h2><span class="sp"></span>
+      <div class="seg" role="group" aria-label="Chart range"><button type="button" data-r="2023.9" aria-pressed="false">3Y</button><button type="button" data-r="2021.9" aria-pressed="false">5Y</button><button type="button" data-r="2018.2" aria-pressed="true">MAX</button></div></div>
+    <div class="pb">
+      <div class="px"><b class="num" id="px-last">14</b><span>milestones, cumulative</span><span class="up" id="px-chg">▲ 4 in 2026</span><span class="mu">1 milestone = 1 real entry from the CV</span></div>
+      <svg class="chart" id="chart" viewBox="0 0 640 260" role="img" aria-label="Step chart of cumulative career milestones, 2018 to 2026"></svg>
+      <div class="legend"><span><i style="background:var(--cyan)"></i>Education</span><span><i style="background:var(--fg)"></i>Role</span><span><i style="background:var(--amber)"></i>Award</span><span><i style="background:var(--green)"></i>Deal or project</span></div>
+      <p class="readout" id="readout" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="pn s-hypo" id="p-hypo" aria-labelledby="h-hypo">
+    <div class="ph"><h2 id="h-hypo" tabindex="-1"><span class="fk">3</span>HYPO · HYPOTHESIS TEST</h2><span class="sp"></span><span class="chip" id="chip">FAIL TO REJECT</span></div>
+    <div class="pb">
+      <p class="claim"><span class="am">H₀</span> Ali Khan is <s>just another MBA graduate</s>. <span class="mu">One-sided z-test. Admit the exhibits you find convincing.</span></p>
+      <div class="hy">
+        <div class="exl" id="exl"></div>
+        <div style="display:grid;gap:10px;align-content:start" aria-live="polite">
+          <div class="pv"><b class="num" id="pval">p 0.5000</b><span class="num mu" id="zval">z = 0.00 · 0/10</span></div>
+          <svg class="curve" id="curve" viewBox="0 0 400 170" role="img" aria-label="Normal curve with the test statistic and the shaded p-value"></svg>
+          <p class="mu" id="verdict" style="font-size:12px">Not significant yet. Admit evidence or run the full test.</p>
+          <button class="btn fill" id="run" type="button">Run the full test</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pn s-lab" id="p-lab" aria-labelledby="h-lab">
+    <div class="ph"><h2 id="h-lab" tabindex="-1"><span class="fk">4</span>LAB · FAKE CORRELATION</h2><span class="sp"></span><span class="mu">n = 135 months</span></div>
+    <div class="pb" aria-live="polite">
+      <p style="font-size:12.5px">Two random lines, nothing in common. Watch the numbers say otherwise. I caught this trap in 135 months of oil prices and inflation.</p>
+      <svg class="walks" id="walks" viewBox="0 0 400 170" role="img" aria-label="Two unrelated random walks"></svg>
+      <div class="lab-stats">
+        <div id="st-lv"><b class="num" id="r2l">–</b><span>R² in levels</span></div>
+        <div><b class="num" id="r2d">–</b><span>R² in changes</span></div>
+        <div><b class="num" id="fooled">–</b><span>draws fooled</span></div>
+      </div>
+      <p class="am" id="read" style="font-size:12px;min-height:3em"></p>
+      <button class="btn fill" id="draw" type="button">Try it: find a fake correlation</button>
+    </div>
+  </section>
+
+  <section class="pn s-case" id="p-case" aria-labelledby="h-case">
+    <div class="ph"><h2 id="h-case" tabindex="-1"><span class="fk">5</span>CASE · RESEARCH NOTES</h2><span class="sp"></span><a href="https://github.com/AliKhan-1301" target="_blank" rel="noopener">Code on GitHub ↗</a></div>
+    <div class="pb"><div class="cases">
+      <article class="cs">
+        <div class="rt"><span>NOTE 01 · RETAIL BANKING</span><b style="background:var(--red);color:#000">FLAG</b></div>
+        <h3>Why German customers leave</h3>
+        <div class="bars" aria-label="Churn by country, approximate"><div class="hot"><span>Germany</span><i style="width:100%"></i><em>≈32%</em></div><div><span>Spain</span><i style="width:52%"></i><em>≈17%</em></div><div><span>France</span><i style="width:50%"></i><em>≈16%</em></div></div>
+        <ul><li>10,000 customers: chi-square, t-tests, ANOVA, regression</li><li>Churn concentrates in older, higher-balance customers</li><li>Power BI dashboard and 5 ranked retention moves</li></ul>
+      </article>
+      <article class="cs">
+        <div class="rt"><span>NOTE 02 · EQUITY RESEARCH</span><b style="background:var(--green);color:#000">BUY</b></div>
+        <h3>LT Foods Limited, priced</h3>
+        <div class="ratios"><div><b>13</b><span>ratios × 2 FY</span></div><div><b>105</b><span>weekly returns</span></div><div><b>β</b><span>vs Nifty 50</span></div></div>
+        <ul><li>Benchmarked against KRBL, FY23 and FY24</li><li>CAPM expected return from estimated beta</li><li>Stress tests: export bans, FX, commodities, rates</li></ul>
+      </article>
+      <article class="cs">
+        <div class="rt"><span>NOTE 03 · ECONOMETRICS</span><b style="background:var(--amber);color:#000">SPURIOUS</b></div>
+        <h3>Oil and inflation: the regression that lied</h3>
+        <div class="ratios"><div><b>0.42</b><span>R²</span></div><div><b>&lt;.05</b><span>p, OLS</span></div><div><b>✗</b><span>cointegrated</span></div></div>
+        <ul><li>135 monthly observations, Jan 2015 to Apr 2026</li><li>Unit-root tests, OLS, then Engle-Granger</li><li>A significant fit that meant nothing. See F4.</li></ul>
+      </article>
+    </div></div>
+  </section>
+
+  <section class="pn s-wire" id="p-wire" aria-labelledby="h-wire">
+    <div class="ph"><h2 id="h-wire" tabindex="-1"><span class="fk">6</span>WIRE · NEWS</h2><span class="sp"></span><span class="mu">newest first</span></div>
+    <div class="pb wire" id="wire"></div>
+  </section>
+
+  <section class="pn s-hire" id="p-hire" aria-labelledby="h-hire">
+    <div class="ph"><h2 id="h-hire" tabindex="-1"><span class="fk">7</span>HIRE · ORDER TICKET</h2><span class="sp"></span><span class="up">MARKET OPEN</span></div>
+    <div class="pb"><div class="ticket">
+      <form class="form" id="order" novalidate>
+        <div class="full side" aria-hidden="true"><span class="buy">BUY</span><span class="sell">SELL</span><span class="mu" style="border:0">1 × AKHN</span></div>
+        <label for="o-co">YOUR COMPANY<input id="o-co" autocomplete="organization" placeholder="e.g. a Dubai fintech"></label>
+        <label for="o-role">ROLE<select id="o-role"><option>Business analyst</option><option>BI / data analyst</option><option>Strategy &amp; operations</option><option>Financial analyst</option><option>Other</option></select></label>
+        <label for="o-start">SETTLEMENT<select id="o-start"><option>Immediately</option><option>Within a month</option><option>Later this year</option></select></label>
+        <label for="o-you">YOUR NAME<input id="o-you" autocomplete="name"></label>
+        <label for="o-note" class="full">NOTE<textarea id="o-note" placeholder="What is the messy question?"></textarea></label>
+        <div class="full links"><button class="btn fill" type="submit">Stage the order</button></div>
+      </form>
+      <div class="staged" aria-live="polite">
+        <div class="rt mu" style="font-size:11px;letter-spacing:.08em" id="st-tag">ORDER PREVIEW · NOT SENT</div>
+        <pre id="ticket-out"></pre>
+        <div class="row"><span class="mail" id="email">khanali1942@gmail.com</span></div>
+        <div class="row">
+          <button class="btn" id="copy-order" type="button">Copy order</button>
+          <button class="btn" id="copy-email" type="button">Copy email</button>
+          <a class="btn" href="https://linkedin.com/in/ali-khan-strategy" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+        <p class="mu" style="font-size:11px">Nothing is sent from this page. Copy the order and email it, or message me on LinkedIn.</p>
+      </div>
+    </div></div>
+  </section>
+</main>
+
+<footer class="g"><span>AKX is a portfolio, not a market. Every figure comes from Ali Khan's CV, Nov 2026; churn rates approximate; exhibit weights are his own.</span><span>Keys 1–7 jump to panels · / focuses the command line</span></footer>
+
+<div class="cmd g"><form id="cmd" autocomplete="off">
+  <label for="cmd-in">&gt;</label>
+  <input id="cmd-in" spellcheck="false" placeholder="Type a function: HIRE, HYPO, LAB, HELP… then Enter">
+  <span class="out" id="cmd-out">READY</span>
+  <button class="go" type="submit">GO</button>
+</form></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS = 'http://www.w3.org/2000/svg';
+const mk = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+
+// clock
+const tick = () => $('clock').textContent = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dubai', hour: '2-digit', minute: '2-digit' }).format(new Date());
+tick(); setInterval(tick, 30000);
+
+// tape (doubled so the loop is seamless; pause button for anyone who wants it still)
+const TAPE = [['AKHN', 'AVAILABLE', 'up'], ['SEED RAISE', '₹1.5 Cr', 'am'], ['DEMOS', '10–15/MO', ''], ['LEADS', '150+', 'up'], ['CHURN N', '10,000', ''],
+  ['LT FOODS', 'BUY', 'up'], ['OIL × CPI', 'SPURIOUS', 'dn'], ['HULT PRIZE', 'REGIONAL FINALIST', 'am'], ['MBA', '75%', 'cy'], ['α', '0.01', 'am']];
+$('tape-run').innerHTML = [...TAPE, ...TAPE].map(([k, v, c]) => `<span><span class="mu">${k}</span> <b class="${c}">${v}</b></span>`).join('');
+$('tape-btn').onclick = e => { const p = $('tape').classList.toggle('paused'); e.currentTarget.textContent = p ? 'Play tape' : 'Pause tape'; e.currentTarget.setAttribute('aria-pressed', p); };
+
+// functions
+const FN = [['des', 'DES', 'Profile'], ['gp', 'GP', 'Career chart'], ['hypo', 'HYPO', 'Hypothesis test'], ['lab', 'LAB', 'Fake correlation'], ['case', 'CASE', 'Research notes'], ['wire', 'WIRE', 'News'], ['hire', 'HIRE', 'Order ticket']];
+const ALIAS = { DESCRIPTION: 'des', PROFILE: 'des', ABOUT: 'des', GRAPH: 'gp', CHART: 'gp', CAREER: 'gp', TEST: 'hypo', H0: 'hypo', CORRELATION: 'lab', REGRESSION: 'lab', CASES: 'case', PROJECTS: 'case', NOTES: 'case', NEWS: 'wire', BUY: 'hire', CONTACT: 'hire', EMAIL: 'hire', ORDER: 'hire' };
+$('keys').innerHTML = FN.map(([id, code, label], i) => `<button type="button" data-go="${id}"><b>${i + 1}</b>${code}<span class="mu">${label}</span></button>`).join('');
+function go(id, focus = true) {
+  FN.forEach(([f]) => $('p-' + f).classList.toggle('active', f === id));
+  document.querySelectorAll('[data-go]').forEach(b => b.setAttribute('aria-current', b.dataset.go === id));
+  $('p-' + id).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  if (focus) $('h-' + id).focus({ preventScroll: true });
+}
+$('keys').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  if (e.key === '/') { e.preventDefault(); $('cmd-in').focus(); return; }
+  const n = +e.key; if (n >= 1 && n <= FN.length) go(FN[n - 1][0]);
+});
+const say = t => $('cmd-out').textContent = t;
+$('cmd').addEventListener('submit', e => {
+  e.preventDefault();
+  const raw = $('cmd-in').value.toUpperCase().replace(/<GO>|GO$/g, '').trim(), w = raw.split(/\s+/)[0];
+  $('cmd-in').value = '';
+  if (!w) { say('READY'); return; }
+  if (w === 'HELP' || w === '?') { say('FUNCTIONS: ' + FN.map(f => f[1]).join(' · ') + ' · RUN · DRAW'); return; }
+  if (w === 'RUN') { go('hypo', false); runTest(); say('RUNNING HYPO ON ALL EXHIBITS'); return; }
+  if (w === 'DRAW') { go('lab', false); lab(); say('LAB: NEW DRAW'); return; }
+  const f = FN.find(x => x[1] === w)?.[0] || ALIAS[w];
+  if (f) { go(f, false); say(`${w} <GO> → ${FN.find(x => x[0] === f)[2].toUpperCase()}`); if (f === 'hire') $('o-co').focus({ preventScroll: true }); }
+  else say(`UNKNOWN FUNCTION "${w}". TYPE HELP`);
+});
+
+// GP: cumulative milestones (only CV facts; 2026 projects carry the year, not a month)
+const EV = [
+  [2018.6, 'EDU', 'Starts B.Tech in CS (Data Science), NIIT University', '2018'],
+  [2019.5, 'AWARD', 'Hult Prize on-campus, 2nd runner-up', '2019'],
+  [2020.3, 'AWARD', 'Wins the B-Plan Competition, IBS Hyderabad', '2020'],
+  [2020.55, 'AWARD', 'Hult Prize on-campus, 1st runner-up', '2020'],
+  [2020.8, 'ROLE', 'Joins Radoratory as BD & Research Intern, Hyderabad', 'Oct 2020'],
+  [2021.0, 'AWARD', 'Hult Prize Regional Finalist, Kuala Lumpur, leading team Greens', '2020–21'],
+  [2022.37, 'EDU', 'Completes the B.Tech', '2022'],
+  [2022.45, 'ROLE', 'Business Development Associate, Radoratory', 'Jun 2022'],
+  [2022.9, 'WORK', '₹1.5 Cr seed deck and 3-year P&L presented to investors', '2022–23'],
+  [2023.45, 'ROLE', 'Operations support, family construction business', 'Jun 2023'],
+  [2026.0, 'EDU', 'Starts MBA in AI & Business Analytics, Middlesex University Dubai', 'Jan 2026'],
+  [2026.4, 'WORK', 'Oil and inflation study: a spurious regression caught', '2026'],
+  [2026.55, 'WORK', 'Churn model on 10,000 bank customers', '2026'],
+  [2026.7, 'WORK', 'LT Foods valuation: BUY', '2026'],
+];
+const COL = { EDU: 'var(--cyan)', ROLE: 'var(--fg)', AWARD: 'var(--amber)', WORK: 'var(--green)' };
+const NOW = 2026.88, chart = $('chart');
+console.assert(EV.every((e, i) => !i || e[0] >= EV[i - 1][0]), 'EV sorted');
+function gp(x0) {
+  chart.textContent = '';
+  const L = 34, R = 628, T = 14, B = 232, x1 = NOW + .1, before = EV.filter(e => e[0] < x0).length;
+  const X = x => L + (x - x0) / (x1 - x0) * (R - L), Y = c => B - c / EV.length * (B - T);
+  for (let c = 0; c <= EV.length; c += 2) { mk('line', { x1: L, x2: R, y1: Y(c), y2: Y(c), stroke: 'var(--line)' }, chart); mk('text', { x: L - 6, y: Y(c) + 3, 'text-anchor': 'end' }, chart).textContent = c; }
+  for (let y = Math.ceil(x0); y <= 2026; y++) mk('text', { x: X(y), y: 250, 'text-anchor': 'middle' }, chart).textContent = y;
+  let c = before, d = `M${L} ${Y(c)}`;
+  const shown = EV.map((e, i) => [e, i]).filter(([e]) => e[0] >= x0);
+  for (const [e] of shown) { d += ` H${X(e[0]).toFixed(1)} V${Y(++c).toFixed(1)}`; }
+  d += ` H${X(NOW)}`;
+  mk('path', { d: d + ` V${B} H${L}Z`, fill: 'rgba(255,176,0,.08)' }, chart);
+  mk('path', { d, fill: 'none', stroke: 'var(--amber)', 'stroke-width': 2 }, chart);
+  mk('line', { x1: X(NOW), x2: X(NOW), y1: T, y2: B, stroke: 'var(--muted)', 'stroke-dasharray': '2 3' }, chart);
+  mk('text', { x: X(NOW) - 4, y: T + 8, 'text-anchor': 'end' }, chart).textContent = 'NOW';
+  shown.forEach(([e, i], k) => {
+    const g = mk('g', { class: 'mk', tabindex: 0, role: 'button', 'aria-label': `${e[3]}: ${e[2]}` }, chart);
+    mk('circle', { cx: X(e[0]), cy: Y(before + k + 1), r: 4.5, fill: COL[e[1]], stroke: 'var(--panel)', 'stroke-width': 2 }, g);
+    const pick = () => { chart.querySelectorAll('.mk').forEach(m => m.classList.toggle('sel', m === g)); $('readout').innerHTML = `<span class="am">${e[3]}</span> · <span style="color:${COL[e[1]]}">${e[1]}</span> · ${e[2]} <span class="mu">· milestone ${i + 1} of ${EV.length}</span>`; };
+    g.addEventListener('mouseenter', pick); g.addEventListener('focus', pick); g.addEventListener('click', pick);
+    if (i === EV.length - 1) pick();
+  });
+}
+document.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { document.querySelectorAll('[data-r]').forEach(x => x.setAttribute('aria-pressed', x === b)); gp(+b.dataset.r); });
+gp(2018.2);
+
+// WIRE
+const WIRE = [
+  ['2026', 'Khan completes 75% of MBA; available for Dubai analyst roles', 'MBA in AI & Business Analytics at Middlesex University Dubai, January 2026 to March 2027. Financial and economic analysis, advanced business statistics, applied AI and predictive analysis.'],
+  ['2026', 'LT Foods rated BUY in MBA equity research', '13 ratios over FY23 and FY24 against KRBL and sector averages; CAPM expected return from beta on 105 weekly returns; stress tests on export bans, FX, commodity prices and rates.'],
+  ['2026', 'Churn model on 10,000 bank customers pins Germany at ≈32%', 'Chi-square, t-tests, ANOVA and regression. Churn concentrates in older, higher-balance customers. Shipped as a Power BI dashboard with 5 ranked retention moves.'],
+  ['2026', 'Oil-inflation link flagged as spurious after cointegration test fails', '135 monthly observations, Jan 2015 to Apr 2026. R² of 0.42 and p below 0.05 in OLS, but no cointegration under Engle-Granger.'],
+  ['2023', 'Khan moves to operations at family construction business', 'Contractors, suppliers, bookkeeping and project status, alongside independent study in macroeconomics, public policy and governance.'],
+  ['2022', '₹1.5 Cr seed deck presented to investors', 'Built the 3-year P&L, the scenario plans and the pitch deck for the seed round at Radoratory.'],
+  ['2022', 'Radoratory BD team logs 10–15 C-suite demos a month', 'C-suite interviews across 3 Indian states, 150+ qualified leads from 2 conferences, 10+ competitors benchmarked with 3 recommendations adopted.'],
+  ['2021', 'Team Greens reaches Hult Prize regional final in Kuala Lumpur', 'Khan led a supply-chain plan targeting a 30% cut in post-harvest crop loss.'],
+  ['2020', 'Khan joins HealthTech AI startup Radoratory', 'Full-time, on site in Hyderabad: market sizing in HealthTech and GovTech, briefs for leadership, CRM data clean-up with the AI engineering team.'],
+  ['2020', 'IBS Hyderabad B-Plan Competition won', 'Plus 1st runner-up at the on-campus Hult Prize, a year after finishing 2nd runner-up.'],
+];
+$('wire').innerHTML = WIRE.map(([d, h, p], i) => `<details${i ? '' : ' open'}><summary><span class="d">${d}</span><span class="h">${h}</span></summary><p>${p}</p></details>`).join('');
+
+// HYPO
+const erf = x => { const s = Math.sign(x); x = Math.abs(x); const t = 1 / (1 + .3275911 * x);
+  return s * (1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - .284496736) * t + .254829592) * t * Math.exp(-x * x)); };
+const Phi = z => .5 * (1 + erf(z / Math.SQRT2));
+const pdf = x => Math.exp(-x * x / 2) / Math.sqrt(2 * Math.PI);
+const r2 = (a, b) => { const n = a.length, ma = a.reduce((s, v) => s + v) / n, mb = b.reduce((s, v) => s + v) / n;
+  let sab = 0, saa = 0, sbb = 0; for (let i = 0; i < n; i++) { const da = a[i] - ma, db = b[i] - mb; sab += da * db; saa += da * da; sbb += db * db; }
+  return saa && sbb ? sab * sab / (saa * sbb) : 0; };
+console.assert(Math.abs(Phi(0) - .5) < 1e-6 && Math.abs(Phi(2.326) - .99) < 1e-3, 'Phi');
+console.assert(Math.abs(r2([1, 2, 3, 4], [2, 4, 6, 8]) - 1) < 1e-9 && r2([1, 2, 3], [5, 5, 5]) === 0, 'r2');
+const EX = [['₹1.5 Cr', 'seed raise, modelled and pitched', .55], ['10–15', 'C-suite demos a month', .4], ['150+', 'leads from 2 conferences', .35],
+  ['3 states', 'of buyer interviews', .35], ['10+ → 3', 'competitors mapped, bets adopted', .35], ['10,000', 'customers in a churn model', .45],
+  ['BUY', 'LT Foods, valued', .4], ['R² 0.42', 'regression caught lying', .45], ['Finalist', 'Hult Prize, Kuala Lumpur', .3], ['75%', 'through the MBA', .3]];
+const LET = 'ABCDEFGHIJ', adm = EX.map(() => false), exl = $('exl');
+EX.forEach(([big, t, w], i) => {
+  const r = document.createElement('div'); r.className = 'exr';
+  r.innerHTML = `<span class="l">${LET[i]}</span><span class="t"><b>${big}</b> ${t}</span><span class="w num">+${w.toFixed(2)}</span><button type="button" aria-pressed="false" aria-label="Admit exhibit ${LET[i]}">ADMIT</button>`;
+  r.querySelector('button').onclick = () => { adm[i] = !adm[i]; upd(); };
+  exl.appendChild(r);
+});
+const cv = $('curve'), X = x => 12 + (x + 4) / 8.5 * 376, Y = d => 140 - d / .4 * 122;
+const area = (a, b) => { let d = `M${X(a)} ${Y(0)}`; for (let x = a; x <= b + 1e-9; x += .05) d += ` L${X(x).toFixed(1)} ${Y(pdf(x)).toFixed(1)}`; return d + ` L${X(b)} ${Y(0)}Z`; };
+mk('path', { d: area(-4, 4.5), fill: 'rgba(230,227,218,.08)', stroke: 'var(--muted)', 'stroke-width': 1 }, cv);
+const tail = mk('path', { d: '', fill: 'rgba(255,93,82,.75)' }, cv);
+mk('line', { x1: X(2.326), x2: X(2.326), y1: 12, y2: Y(0), stroke: 'var(--amber)', 'stroke-dasharray': '3 3' }, cv);
+mk('text', { x: X(2.326) + 4, y: 20 }, cv).textContent = 'α = 0.01';
+const needle = mk('line', { y1: 6, y2: Y(0), stroke: 'var(--amber)', 'stroke-width': 2.5 }, cv);
+for (const t of [-3, -2, -1, 0, 1, 2, 3, 4]) mk('text', { x: X(t), y: 158, 'text-anchor': 'middle' }, cv).textContent = t;
+const zOf = () => EX.reduce((s, e, i) => s + (adm[i] ? e[2] : 0), 0);
+const fmtP = p => p < 1e-4 ? '< 0.0001' : p.toFixed(4);
+let zShown = 0, anim, running = false, onTest = () => {}; // onTest: the hire ticket re-reads the test
+function drawZ(z) { tail.setAttribute('d', area(Math.min(z, 4.5), 4.5)); needle.setAttribute('x1', X(z)); needle.setAttribute('x2', X(z)); $('pval').textContent = 'p ' + fmtP(1 - Phi(z)); }
+function upd(flash) {
+  const z = zOf(), n = adm.filter(Boolean).length, p = 1 - Phi(z), rej = p < .01;
+  [...exl.children].forEach((r, i) => { r.classList.toggle('on', adm[i]); const b = r.querySelector('button'); b.textContent = adm[i] ? 'STRIKE' : 'ADMIT';
+    b.setAttribute('aria-pressed', adm[i]); b.setAttribute('aria-label', `${adm[i] ? 'Strike' : 'Admit'} exhibit ${LET[i]}`); });
+  if (flash !== undefined) { const r = exl.children[flash]; r.classList.remove('flash'); void r.offsetWidth; r.classList.add('flash'); }
+  $('zval').textContent = `z = ${z.toFixed(2)} · ${n}/10`;
+  $('p-hypo').classList.toggle('rejected', rej);
+  $('chip').textContent = rej ? 'REJECT H₀' : 'FAIL TO REJECT';
+  $('verdict').textContent = rej ? `Reject H₀ at α = 0.01 with ${n} exhibits. Next step: F7 HIRE.` : n ? 'Not significant yet. Keep admitting.' : 'Not significant yet. Admit evidence or run the full test.';
+  if (!running) $('run').textContent = n === 10 ? 'Strike all evidence' : 'Run the full test';
+  onTest();
+  cancelAnimationFrame(anim);
+  if (reduce) { zShown = z; drawZ(z); return; }
+  const from = zShown, t0 = performance.now();
+  const step = t => { const k = Math.min(1, (t - t0) / 500), e = 1 - Math.pow(1 - k, 3); zShown = from + (z - from) * e; drawZ(zShown); if (k < 1) anim = requestAnimationFrame(step); };
+  anim = requestAnimationFrame(step);
+}
+function runTest() {
+  if (running) return;
+  const todo = adm.map((a, i) => a ? -1 : i).filter(i => i >= 0);
+  if (!todo.length) { adm.fill(false); upd(); return; }
+  if (reduce) { adm.fill(true); upd(); return; }
+  running = true; $('run').disabled = true; $('run').textContent = 'Running…';
+  todo.forEach((i, k) => setTimeout(() => { adm[i] = true; if (k === todo.length - 1) { running = false; $('run').disabled = false; } upd(i); }, k * 260));
+}
+$('run').onclick = runTest;
+upd();
+
+// LAB
+let seed = 20261118;
+const rand = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const gauss = () => Math.sqrt(-2 * Math.log(1 - rand())) * Math.cos(2 * Math.PI * rand());
+const walk = n => { const w = [0]; for (let i = 1; i < n; i++) w.push(w[i - 1] + gauss()); return w; };
+const diff = a => a.slice(1).map((v, i) => v - a[i]);
+const ws = $('walks');
+for (let y = 20; y < 170; y += 30) mk('line', { x1: 0, x2: 400, y1: y, y2: y, stroke: 'var(--line)' }, ws);
+const lx = mk('polyline', { fill: 'none', stroke: 'var(--cyan)', 'stroke-width': 1.6 }, ws), ly = mk('polyline', { fill: 'none', stroke: 'var(--amber)', 'stroke-width': 1.6 }, ws);
+const pts = a => { const lo = Math.min(...a), hi = Math.max(...a), r = hi - lo || 1; return a.map((v, i) => `${(i / (a.length - 1) * 400).toFixed(1)},${(162 - (v - lo) / r * 154).toFixed(1)}`).join(' '); };
+let draws = 0, fooled = 0;
+function lab() {
+  const x = walk(135), y = walk(135), rl = r2(x, y), rd = r2(diff(x), diff(y)), looks = rl > .3;
+  draws++; if (looks) fooled++;
+  lx.setAttribute('points', pts(x)); ly.setAttribute('points', pts(y));
+  $('r2l').textContent = rl.toFixed(2); $('r2d').textContent = rd.toFixed(2); $('fooled').textContent = `${fooled}/${draws}`;
+  $('st-lv').classList.toggle('warn', looks);
+  $('read').textContent = looks ? `Levels: X "explains" ${Math.round(rl * 100)}% of Y. Changes: ${rd.toFixed(2)}. Spurious. Two unrelated trends.` : 'This pair looks unrelated in levels too. Draw again: most pairs are not this honest.';
+}
+$('draw').onclick = () => { if (draws === 1) seed = Date.now() | 0; lab(); };
+lab();
+
+// HIRE
+const ticket = () => {
+  const v = id => $(id).value.trim(), z = zOf(), n = adm.filter(Boolean).length;
+  return [`ORDER · BUY 1 × AKHN (Ali Khan, Business & Data Analyst, Dubai)`,
+    `FROM     ${v('o-you') || '—'}${v('o-co') ? ', ' + v('o-co') : ''}`,
+    `ROLE     ${v('o-role')}`,
+    `SETTLE   ${v('o-start')}`,
+    `HYPO     ${n}/10 exhibits admitted · z = ${z.toFixed(2)} · p ${fmtP(1 - Phi(z))}${1 - Phi(z) < .01 ? ' · H₀ rejected' : ''}`,
+    `NOTE     ${v('o-note') || '—'}`,
+    `TO       ${$('email').textContent} · linkedin.com/in/ali-khan-strategy`].join('\n');
+};
+const refresh = () => $('ticket-out').textContent = ticket();
+$('order').addEventListener('input', refresh);
+$('order').addEventListener('submit', e => { e.preventDefault(); refresh(); $('st-tag').textContent = 'ORDER STAGED · NOT SENT · COPY IT AND EMAIL'; $('st-tag').className = 'rt am'; $('copy-order').focus(); });
+refresh(); onTest = refresh;
+const copy = (btn, text, node, done) => navigator.clipboard.writeText(text).then(() => btn.textContent = done, () => {
+  const r = document.createRange(); r.selectNodeContents(node); getSelection().removeAllRanges(); getSelection().addRange(r); btn.textContent = 'Selected: press Ctrl+C';
+});
+$('copy-order').onclick = e => { refresh(); copy(e.currentTarget, $('ticket-out').textContent, $('ticket-out'), 'Order copied'); };
+$('copy-email').onclick = e => copy(e.currentTarget, $('email').textContent, $('email'), 'Email copied');
+</script>
+</body>
+</html>

@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Ali Khan's CV as a real SQL database in your browser. Click plain-English questions or write your own queries.">
+<meta name="theme-color" content="#0b0e13">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ali.db · Ali Khan, Business & Data Analyst">
+<meta property="og:description" content="Ali Khan's CV as a real SQL database in your browser. Click plain-English questions or write your own queries.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080b18'/%3E%3Cpath d='M6 32 Q32 8 58 32 Q32 56 6 32Z' fill='none' stroke='%23d6b25e' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23d6b25e'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23080b18'/%3E%3C/svg%3E">
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>ali.db</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* Layout: the portfolio is a database. Hero with the thesis and badge rail; a query studio (schema | editor + results | saved
+   queries) running real SQL in the browser; a plain CV rendered from the same tables; contact. */
+:root {
+  --bg: #f4f5f7; --surface: #ffffff; --surface-2: #eef0f3; --line: #dce1e7; --fg: #141820; --muted: #5d6877;
+  --accent: #d9480f; --accent-soft: #ffe8dc; --kw: #c2410c; --str: #2b8a3e; --num: #0b7285; --fn: #9c6500; --com: #8a94a3;
+  --err: #c92a2a; --ok: #2b8a3e; --bar: #d9480f; --s2: #0b7285; --s3: #2b8a3e;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0b0e13; --surface: #11151c; --surface-2: #171c25; --line: #232a35; --fg: #e6e9ef; --muted: #8b95a5;
+  --accent: #ff8a3d; --accent-soft: #3a2010; --kw: #ff8a3d; --str: #7bd88f; --num: #5ad4e6; --fn: #ffd866; --com: #6b7686;
+  --err: #ff6b6b; --ok: #69db7c; --bar: #ff8a3d; --s2: #5ad4e6; --s3: #7bd88f; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0b0e13; --surface: #11151c; --surface-2: #171c25; --line: #232a35; --fg: #e6e9ef; --muted: #8b95a5;
+  --accent: #ff8a3d; --accent-soft: #3a2010; --kw: #ff8a3d; --str: #7bd88f; --num: #5ad4e6; --fn: #ffd866; --com: #6b7686;
+  --err: #ff6b6b; --ok: #69db7c; --bar: #ff8a3d; --s2: #5ad4e6; --s3: #7bd88f; color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 400 15px/1.55 var(--body); }
+.g { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1400px; margin: 0 auto; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; }
+a { color: var(--accent); text-underline-offset: 3px; }
+button, input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mono { font-family: var(--mono); }
+.label { font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font: 600 14px var(--body); text-decoration: none; color: var(--fg); transition: transform .12s, border-color .12s, background .12s; }
+.btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+.btn:active { transform: translateY(1px) scale(.98); }
+.btn.go { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn kbd { font: 500 11px var(--mono); opacity: .75; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; align-items: end; padding-block: 44px 28px; }
+.hero h1 { font-size: clamp(2.4rem, 6vw, 4.8rem); font-weight: 700; line-height: .98; letter-spacing: -.035em; }
+.hero h1 .q { display: block; font: 700 .78em var(--mono); color: var(--accent); letter-spacing: -.02em; margin-top: 6px; }
+.hero h1 .q::after { content: ""; display: inline-block; width: .5em; height: .9em; background: var(--accent); vertical-align: -.1em; margin-left: .12em; }
+.hero .sub { margin-top: 16px; font-size: 1.08rem; color: var(--muted); max-width: 58ch; }
+.hero .ctl { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; }
+.badges { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 12px; }
+.badges .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.badges .top b { font: 700 1.4rem var(--display); }
+.blist { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.bdg { display: flex; gap: 10px; align-items: center; padding: 8px 10px; border: 1px dashed var(--line); border-radius: 8px; font-size: 13px; color: var(--muted); transition: background .3s, border-color .3s, color .3s; }
+.bdg i { font: 700 15px var(--mono); width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center; background: var(--surface-2); font-style: normal; flex: none; }
+.bdg.on { border: 1px solid var(--accent); color: var(--fg); background: var(--accent-soft); }
+.bdg.on i { background: var(--accent); color: #fff; }
+.bdg small { display: block; font-size: 11px; color: var(--muted); }
+
+/* studio */
+.studio { display: grid; grid-template-columns: 280px minmax(0, 1fr) 220px; gap: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; }
+.pane { min-width: 0; display: flex; flex-direction: column; }
+/* questions first: people who don't write SQL start on the left */
+.p-saved { order: -1; } .p-schema { order: 1; }
+.p-main { border-inline: 1px solid var(--line); }
+.answer { font: 600 1.15rem/1.4 var(--display); color: var(--fg); border-left: 3px solid var(--accent); padding: 2px 0 2px 12px; max-width: 70ch; }
+.phd { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+.schema { padding: 8px; display: grid; gap: 2px; font: 400 12.5px var(--mono); overflow: auto; max-height: 720px; }
+.schema details summary { list-style: none; cursor: pointer; padding: 6px 8px; border-radius: 6px; display: flex; justify-content: space-between; gap: 6px; }
+.schema details summary::-webkit-details-marker { display: none; }
+.schema details summary:hover { background: var(--surface-2); }
+.schema summary b { font-weight: 500; }
+.schema summary b::before { content: "▸ "; color: var(--muted); }
+.schema details[open] summary b::before { content: "▾ "; }
+.schema summary span { color: var(--muted); font-size: 11px; }
+.schema ul { list-style: none; margin: 0 0 6px; padding: 0 8px 0 24px; display: grid; gap: 1px; color: var(--muted); font-size: 12px; }
+.schema ul li { display: flex; justify-content: space-between; gap: 8px; }
+.schema ul li em { font-style: normal; color: var(--num); }
+.schema .peek { margin: 0 8px 8px 24px; font: 500 11px var(--mono); background: none; border: 1px solid var(--line); border-radius: 5px; padding: 4px 8px; cursor: pointer; color: var(--accent); }
+
+.editor-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+.editor-bar .sp { flex: 1; }
+.tb { font: 500 12px var(--mono); background: none; border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; cursor: pointer; min-height: 32px; transition: border-color .12s, transform .12s; }
+.tb:hover { border-color: var(--accent); }
+.tb:active { transform: scale(.97); }
+.tb.run { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+.code { position: relative; height: 210px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.code pre, .code textarea { position: absolute; inset: 0; margin: 0; padding: 14px 16px; font: 400 14px/1.6 var(--mono); white-space: pre; overflow: auto; tab-size: 2; border: 0; }
+.code pre { pointer-events: none; color: var(--fg); }
+.code textarea { background: transparent; color: transparent; caret-color: var(--accent); resize: none; outline: none; }
+.code textarea::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); color: transparent; }
+.t-kw { color: var(--kw); font-weight: 700; } .t-str { color: var(--str); } .t-num { color: var(--num); } .t-fn { color: var(--fn); } .t-com { color: var(--com); font-style: italic; }
+.res { display: grid; gap: 10px; padding: 12px 14px 16px; min-width: 0; align-content: start; min-height: 320px; }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 16px; font: 400 12px var(--mono); color: var(--muted); }
+.meta .ok { color: var(--ok); } .meta .er { color: var(--err); }
+.note { font: 500 13px var(--mono); color: var(--accent); }
+.err { font: 400 13px/1.5 var(--mono); color: var(--err); white-space: pre-wrap; border-left: 3px solid var(--err); padding-left: 10px; }
+.chart { width: 100%; height: auto; display: block; }
+.chart text { font: 400 11px var(--mono); fill: var(--muted); }
+.chart .val { fill: var(--fg); font-weight: 500; }
+.gridw { overflow: auto; max-height: 360px; border: 1px solid var(--line); border-radius: 8px; }
+table.rs { border-collapse: collapse; font: 400 12.5px var(--mono); width: 100%; }
+.rs th { position: sticky; top: 0; background: var(--surface-2); text-align: left; font-weight: 500; color: var(--muted); padding: 7px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.rs td { padding: 6px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.rs tr:hover td { background: var(--surface-2); }
+.rs td.n { text-align: right; color: var(--num); font-variant-numeric: tabular-nums; }
+.rs td.nl { color: var(--muted); font-style: italic; }
+.rs td.b { color: var(--fn); }
+.plan { font: 400 13px/1.6 var(--mono); white-space: pre; overflow-x: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px; margin: 0; }
+
+.saved { padding: 8px; display: grid; gap: 4px; overflow: auto; max-height: 720px; align-content: start; }
+.saved button { text-align: left; background: none; border: 1px solid transparent; border-radius: 8px; padding: 8px 10px; cursor: pointer; display: grid; gap: 2px; transition: background .12s, border-color .12s, transform .12s; }
+.saved button:hover { background: var(--surface-2); border-color: var(--line); transform: translateX(2px); }
+.saved button b { font: 600 13px var(--body); }
+.saved button span { font: 400 11px var(--mono); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cheat { margin: 6px 8px 10px; padding: 10px; border: 1px dashed var(--line); border-radius: 8px; font: 400 12px/1.7 var(--mono); color: var(--muted); }
+.cheat code { color: var(--accent); }
+
+/* plain view */
+section.s { padding-block: 56px; }
+.s-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 20px; margin-bottom: 22px; }
+.s-head h2 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); letter-spacing: -.02em; line-height: 1.05; }
+.s-head p { color: var(--muted); max-width: 52ch; }
+.cv { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: grid; gap: 10px; align-content: start; transition: transform .15s, border-color .15s; min-width: 0; }
+.card:hover { transform: translateY(-2px); border-color: var(--muted); }
+.card h3 { font-size: 1.05rem; }
+.card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.card li { display: grid; gap: 1px; font-size: 14px; }
+.card li b { font-weight: 600; }
+.card li span { color: var(--muted); font-size: 13px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips span { font: 500 12px var(--mono); padding: 4px 8px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--line); }
+.contact { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.mail { font: 700 1.05rem var(--mono); user-select: all; word-break: break-all; }
+footer { color: var(--muted); font: 400 12px var(--mono); }
+footer .wrap { padding-block: 20px 28px; display: flex; flex-wrap: wrap; gap: 6px 20px; justify-content: space-between; border-top: 1px solid var(--line); }
+
+.toast { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 40; background: var(--fg); color: var(--bg); padding: 12px 16px; border-radius: 10px; font: 500 14px var(--body); display: flex; gap: 10px; align-items: center; box-shadow: 0 20px 40px -20px rgba(0,0,0,.5); transform: translateY(20px); opacity: 0; transition: transform .25s, opacity .25s; pointer-events: none; max-width: calc(100vw - 32px); }
+.toast.show { transform: none; opacity: 1; }
+.toast i { font-style: normal; background: var(--accent); color: #fff; border-radius: 6px; padding: 2px 7px; font: 700 13px var(--mono); }
+
+[data-enter] > * { animation: rise .7s cubic-bezier(.2,.7,.2,1) backwards; }
+[data-enter] > :nth-child(2) { animation-delay: .15s; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+
+@media (max-width: 1180px) {
+  .studio { grid-template-columns: minmax(0, 1fr); }
+  .p-main { border-inline: 0; border-block: 1px solid var(--line); }
+  .p-schema { order: 2; } .p-main { order: 1; } .p-saved { order: 0; }
+  .saved { grid-auto-flow: column; grid-auto-columns: minmax(190px, 1fr); overflow-x: auto; max-height: none; }
+  .p-saved .cheat { display: none; }
+  .schema { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); max-height: none; }
+}
+@media (max-width: 900px) { .hero { grid-template-columns: 1fr; } .cv { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .blist { grid-template-columns: 1fr; } .hero .ctl .btn { width: 100%; justify-content: center; } .code { height: 180px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="g"><div class="wrap hero" data-enter>
+  <div>
+    <p class="label"><a href="../">← Main site</a> · ali.db · 9 tables · real SQL in your browser</p>
+    <h1>Ali Khan is a database.<span class="q">Query him.</span></h1>
+    <p class="sub">Business &amp; data analyst in Dubai, available now. His CV lives in a real database that runs in your browser. Don't speak SQL? Just click a question: the page writes the query, runs it and answers in plain English. If you do speak SQL, the editor is yours.</p>
+    <div class="ctl">
+      <button class="btn go" type="button" id="hero-run">Ask: is he available?</button>
+      <a class="btn" href="#plain">Just show me the CV</a>
+    </div>
+  </div>
+  <aside class="badges" aria-label="Analyst badges">
+    <div class="top"><span class="label">Analyst badges</span><b class="mono" id="b-count">0/6</b></div>
+    <div class="blist" id="blist"></div>
+  </aside>
+</div></header>
+
+<main>
+  <section class="g" aria-labelledby="studio-h"><div class="wrap">
+    <h2 id="studio-h" class="label" style="margin-bottom:10px">Query studio</h2>
+    <div class="studio">
+      <div class="pane p-schema">
+        <div class="phd"><span class="label">Schema</span><span class="label" id="row-total"></span></div>
+        <div class="schema" id="schema"></div>
+      </div>
+      <div class="pane p-main">
+        <div class="editor-bar">
+          <button class="tb run" id="run" type="button">▶ Run <span style="opacity:.75;font-weight:400">Ctrl+Enter</span></button>
+          <button class="tb" id="reset" type="button">Reset database</button>
+          <span class="sp"></span>
+          <span class="label" id="q-count">0 queries run</span>
+        </div>
+        <div class="code">
+          <pre id="hl" aria-hidden="true"></pre>
+          <textarea id="sql" spellcheck="false" wrap="off" autocapitalize="off" autocomplete="off" aria-label="SQL query"></textarea>
+        </div>
+        <div class="res" id="res" aria-live="polite"></div>
+      </div>
+      <div class="pane p-saved">
+        <div class="phd"><span class="label">Ask a question · no SQL needed</span></div>
+        <div class="saved" id="saved"></div>
+        <div class="cheat">Try <code>\d</code> to list tables, <code>EXPLAIN ali</code> for the query plan, and <code>SELECT HIRE()</code> when you're done.<br>Functions: <code>P_ONE(z)</code> one-sided p-value, <code>SPURIOUS(n)</code> two random walks.</div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="s g" id="plain" aria-labelledby="plain-h"><div class="wrap">
+    <div class="s-head">
+      <h2 id="plain-h">The plain view</h2>
+      <p>The same tables, without the SQL. For when the shortlist is due in an hour.</p>
+    </div>
+    <div class="cv" id="cv"></div>
+  </div></section>
+
+  <section class="s g" id="contact" aria-labelledby="contact-h" style="padding-top:0"><div class="wrap">
+    <div class="card" style="gap:14px">
+      <p class="label">SELECT HIRE();</p>
+      <h2 id="contact-h" style="font-size:clamp(1.6rem,3.6vw,2.4rem);letter-spacing:-.02em">Have a messy question? Send it over.</h2>
+      <div class="contact">
+        <span class="mail" id="email">khanali1942@gmail.com</span>
+        <button class="btn" id="copy-email" type="button">Copy email</button>
+        <a class="btn" href="https://linkedin.com/in/ali-khan-strategy" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn" href="https://github.com/AliKhan-1301" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </div></section>
+</main>
+
+<footer class="g"><div class="wrap"><span>Source: Ali Khan, CV, Nov 2026. Churn rates approximate; evidence weights are his own.</span><span>Engine: AlaSQL, in-memory. Nothing you type leaves this page.</span></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/alasql@4.17.4/dist/alasql.min.js" integrity="sha384-LghUDF0K0CneZ/ylKQbjeOM0dlyNMXShAauIJfubzBbB2Z8OE4EI0J+Lh+tcNZzY" crossorigin="anonymous"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---- data: one source for the database and the plain view
+const DATA = {
+  contact: { cols: { status: 'text', city: 'text', visa: 'text', email: 'text', linkedin: 'text', github: 'text' }, rows: [
+    { status: 'available immediately', city: 'Dubai', visa: 'student', email: 'khanali1942@gmail.com', linkedin: 'linkedin.com/in/ali-khan-strategy', github: 'github.com/AliKhan-1301' }] },
+  experience: { cols: { id: 'int', role: 'text', company: 'text', city: 'text', start_month: 'text', end_month: 'text', months: 'int' }, rows: [
+    { id: 1, role: 'BD & Research Intern', company: 'Radoratory', city: 'Hyderabad', start_month: '2020-10', end_month: '2022-05', months: 20 },
+    { id: 2, role: 'Business Development Associate', company: 'Radoratory', city: 'Hyderabad', start_month: '2022-06', end_month: '2023-05', months: 12 },
+    { id: 3, role: 'Operations Support', company: 'Family construction business', city: 'India', start_month: '2023-06', end_month: '2025-12', months: 31 }] },
+  education: { cols: { degree: 'text', school: 'text', city: 'text', start_year: 'int', end_year: 'int', progress_pct: 'int' }, rows: [
+    { degree: 'MBA, AI & Business Analytics', school: 'Middlesex University Dubai', city: 'Dubai', start_year: 2026, end_year: 2027, progress_pct: 75 },
+    { degree: 'B.Tech CS, Data Science', school: 'NIIT University', city: 'Neemrana', start_year: 2018, end_year: 2022, progress_pct: 100 }] },
+  metrics: { cols: { metric: 'text', amount: 'num', unit: 'text', context: 'text' }, rows: [
+    { metric: 'seed_raise', amount: 1.5, unit: 'INR crore', context: '3-year P&L and deck, presented to investors' },
+    { metric: 'csuite_demos_per_month', amount: 15, unit: 'demos (10 to 15)', context: 'Radoratory BD' },
+    { metric: 'qualified_leads', amount: 150, unit: 'leads (150+)', context: '2 conferences' },
+    { metric: 'states_interviewed', amount: 3, unit: 'Indian states', context: 'C-suite buyer interviews' },
+    { metric: 'competitors_benchmarked', amount: 10, unit: 'competitors (10+)', context: '3 recommendations adopted' },
+    { metric: 'churn_customers', amount: 10000, unit: 'customers', context: 'retail-bank churn model' }] },
+  projects: { cols: { id: 'text', title: 'text', domain: 'text', n_obs: 'int', method: 'text', verdict: 'text' }, rows: [
+    { id: 'churn', title: 'Why German customers leave', domain: 'Retail banking', n_obs: 10000, method: 'chi-square, t-tests, ANOVA, regression', verdict: 'FLAG: Germany ≈32%' },
+    { id: 'ltfoods', title: 'LT Foods Limited, priced', domain: 'Equity research', n_obs: 105, method: '13 ratios × 2 FY, CAPM beta, stress tests', verdict: 'BUY' },
+    { id: 'oil', title: 'Oil and inflation', domain: 'Econometrics', n_obs: 135, method: 'unit roots, OLS, Engle-Granger', verdict: 'SPURIOUS: not cointegrated' }] },
+  skills: { cols: { skill: 'text', category: 'text', project: 'text', evidence: 'text' }, rows: [
+    { skill: 'Python', category: 'Language', project: 'churn', evidence: 'churn statistics' },
+    { skill: 'Pandas', category: 'Language', project: null, evidence: 'EDA' },
+    { skill: 'SQL', category: 'Language', project: null, evidence: 'data cleaning with the AI engineering team' },
+    { skill: 'Power BI', category: 'BI', project: 'churn', evidence: 'churn dashboard' },
+    { skill: 'Tableau', category: 'BI', project: null, evidence: 'Deloitte job simulation' },
+    { skill: 'Excel', category: 'Finance', project: 'ltfoods', evidence: 'ratio analysis' },
+    { skill: 'S&P Capital IQ', category: 'Finance', project: 'ltfoods', evidence: 'company data' },
+    { skill: 'Stata', category: 'Econometrics', project: 'oil', evidence: 'cointegration test' },
+    { skill: 'Dataiku', category: 'ML platform', project: null, evidence: '3 certifications' }] },
+  churn_by_country: { cols: { country: 'text', churn_pct: 'num' }, rows: [
+    { country: 'Germany', churn_pct: 32 }, { country: 'Spain', churn_pct: 17 }, { country: 'France', churn_pct: 16 }] },
+  achievements: { cols: { award_year: 'text', award: 'text', venue: 'text', outcome: 'text' }, rows: [
+    { award_year: '2020-21', award: 'Hult Prize, regional', venue: 'Kuala Lumpur', outcome: 'Regional finalist (team Greens)' },
+    { award_year: '2020', award: 'B-Plan Competition', venue: 'IBS Hyderabad', outcome: 'Winner' },
+    { award_year: '2020', award: 'Hult Prize, on-campus', venue: 'NIIT University', outcome: '1st runner-up' },
+    { award_year: '2019', award: 'Hult Prize, on-campus', venue: 'NIIT University', outcome: '2nd runner-up' }] },
+  evidence: { cols: { id: 'text', exhibit: 'text', weight: 'num', admitted: 'bool' }, rows: [
+    ['A', '₹1.5 Cr seed raise, modelled and pitched', .55], ['B', '10–15 C-suite demos a month', .4], ['C', '150+ leads from 2 conferences', .35],
+    ['D', 'Buyer interviews in 3 states', .35], ['E', '10+ competitors mapped, 3 bets adopted', .35], ['F', '10,000-customer churn model', .45],
+    ['G', 'LT Foods valued: BUY', .4], ['H', 'A regression caught lying', .45], ['I', 'Hult Prize regional finalist', .3], ['J', '75% through the MBA', .3]
+  ].map(([id, exhibit, weight]) => ({ id, exhibit, weight, admitted: false })) },
+};
+
+// ---- stats helpers (also exposed to SQL)
+const erf = x => { const s = Math.sign(x); x = Math.abs(x); const t = 1 / (1 + .3275911 * x);
+  return s * (1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - .284496736) * t + .254829592) * t * Math.exp(-x * x)); };
+const Phi = z => .5 * (1 + erf(z / Math.SQRT2));
+const r2 = (a, b) => { const n = a.length, ma = a.reduce((s, v) => s + v) / n, mb = b.reduce((s, v) => s + v) / n;
+  let sab = 0, saa = 0, sbb = 0; for (let i = 0; i < n; i++) { const da = a[i] - ma, db = b[i] - mb; sab += da * db; saa += da * da; sbb += db * db; }
+  return saa && sbb ? sab * sab / (saa * sbb) : 0; };
+console.assert(Math.abs(Phi(2.326) - .99) < 1e-3 && Math.abs(r2([1, 2, 3], [2, 4, 6]) - 1) < 1e-9, 'stats');
+let seed = Date.now() | 0;
+const rand = () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const gauss = () => Math.sqrt(-2 * Math.log(1 - rand())) * Math.cos(2 * Math.PI * rand());
+
+const ok = typeof alasql !== 'undefined';
+if (ok) {
+  alasql.fn.P_ONE = z => z == null ? null : 1 - Phi(+z);
+  alasql.fn.HIRE = () => { unlock('hire'); return 'Email khanali1942@gmail.com · linkedin.com/in/ali-khan-strategy'; };
+}
+function seedDb() {
+  for (const [t, d] of Object.entries(DATA)) {
+    alasql(`DROP TABLE IF EXISTS ${t}`); alasql(`CREATE TABLE ${t}`);
+    alasql.tables[t].data = d.rows.map(r => ({ ...r }));
+  }
+}
+
+// ---- badges
+const BADGES = [['first', '▶', 'First query', 'run anything'], ['join', '⋈', 'Joiner', 'use a JOIN'], ['group', 'Σ', 'Aggregator', 'use GROUP BY'],
+  ['h0', 'H₀', 'Rejecter', 'reject the null'], ['spur', '≁', 'Skeptic', 'catch a fake correlation'], ['hire', '✉', 'Closer', 'call HIRE()']];
+const got = new Set();
+let quiet = false; // the boot query earns no badge
+$('blist').innerHTML = BADGES.map(([id, ic, n, how]) => `<div class="bdg" id="bd-${id}"><i>${ic}</i><span>${n}<small>${how}</small></span></div>`).join('');
+let toastT;
+function unlock(id) {
+  if (quiet || got.has(id)) return; got.add(id);
+  $('bd-' + id).classList.add('on'); $('b-count').textContent = `${got.size}/6`;
+  const b = BADGES.find(x => x[0] === id), t = $('toast');
+  t.innerHTML = `<i>${b[1]}</i>Badge unlocked: ${b[2]}${got.size === 6 ? ' · all six. You are now an analyst.' : ''}`;
+  t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+// ---- schema browser
+function schema() {
+  let total = 0;
+  $('schema').innerHTML = Object.entries(DATA).map(([t, d], i) => {
+    const n = ok ? alasql.tables[t]?.data.length ?? 0 : d.rows.length; total += n;
+    return `<details${i < 2 ? ' open' : ''}><summary><b>${t}</b><span>${n} rows</span></summary><ul>${Object.entries(d.cols).map(([c, ty]) => `<li>${c}<em>${ty}</em></li>`).join('')}</ul><button class="peek" type="button" data-t="${t}">SELECT * FROM ${t}</button></details>`;
+  }).join('');
+  $('row-total').textContent = `${total} rows`;
+}
+$('schema').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) runSql(`SELECT * FROM ${b.dataset.t};`); });
+
+// ---- saved queries
+// [question in plain English, the SQL that answers it, the answer in one sentence]
+const SAVED = [
+  ['Is he available?', `-- Recruiter question #1\nSELECT status, city, visa, email\nFROM contact;`,
+    ([r]) => `Yes: ${r.status} in ${r.city}, on a ${r.visa} visa. Email ${r.email}.`],
+  ['Where has he worked?', `SELECT role, company, start_month, months\nFROM experience\nORDER BY start_month DESC;`,
+    rows => `${rows.length} roles, newest first: ${rows.map(r => `${r.role} at ${r.company}`).join('; ')}.`],
+  ['How long in each role?', `SELECT role, months\nFROM experience\nORDER BY months DESC;`,
+    rows => `${rows.reduce((s, r) => s + r.months, 0)} months of work in total. The longest stretch: ${rows[0].months} months as ${rows[0].role}.`],
+  ['What did his churn model find?', `-- 10,000 retail-bank customers\nSELECT country, churn_pct\nFROM churn_by_country\nORDER BY churn_pct DESC;`,
+    rows => `${rows[0].country} loses about ${rows[0].churn_pct}% of customers, roughly double ${rows[1].country} (${rows[1].churn_pct}%) and ${rows[2].country} (${rows[2].churn_pct}%).`],
+  ['Which tools has he really used?', `-- every tool joined to the project that proves it\nSELECT s.skill, p.title AS proven_in, s.evidence\nFROM skills s\nJOIN projects p ON s.project = p.id\nORDER BY p.title;`,
+    rows => `${rows.length} tools are backed by a named project: ${rows.map(r => r.skill).join(', ')}.`],
+  ['What kind of skills does he have?', `SELECT category, COUNT(*) AS n\nFROM skills\nGROUP BY category\nORDER BY n DESC;`,
+    rows => `${rows.reduce((s, r) => s + r.n, 0)} tools across ${rows.length} areas, with the most in ${rows[0].category} (${rows[0].n}).`],
+  ['Is he just another MBA graduate?', `-- H0: Ali is just another MBA graduate. alpha = 0.01\n-- admit all evidence (edit the WHERE to be stricter)\nUPDATE evidence SET admitted = TRUE;\nSELECT COUNT(*) AS admitted,\n       ROUND(SUM(weight), 2) AS z,\n       P_ONE(SUM(weight)) AS p_value,\n       CASE WHEN P_ONE(SUM(weight)) < 0.01\n            THEN 'REJECT H0' ELSE 'FAIL TO REJECT' END AS verdict\nFROM evidence\nWHERE admitted = TRUE;`,
+    ([r]) => r.verdict === 'REJECT H0' ? `No. Weighing all ${r.admitted} pieces of evidence, the chance he is "just another MBA graduate" is about ${(r.p_value * 100).toFixed(3)}%, far below the 1% bar. Claim rejected.` : `Not proven yet with this evidence.`],
+  ['Show me a fake correlation', `-- two random walks, nothing in common.\n-- run it a few times and read the R² line.\nSELECT * FROM SPURIOUS(135);`,
+    () => 'Two lines made of pure random noise. Read the line below: their raw values often look related, their month-to-month changes never do. Ali caught this exact trap in real oil and inflation data.'],
+  ['What are his key numbers?', `SELECT metric, amount, unit\nFROM metrics\nORDER BY amount DESC;`,
+    () => '10,000 customers modelled, 150+ leads, 10–15 C-suite demos a month, 10+ competitors benchmarked, 3 states of interviews and a ₹1.5 Cr seed raise.'],
+  ['Has he won anything?', `SELECT award_year, award, venue, outcome\nFROM achievements\nORDER BY award_year DESC;`,
+    rows => `${rows.length} results, the biggest: ${rows[0].outcome}, ${rows[0].award} in ${rows[0].venue}.`],
+  ['How do I contact him?', `SELECT HIRE() AS next_step;`,
+    () => 'Email khanali1942@gmail.com or message him on LinkedIn. The buttons at the bottom of the page copy the address.'],
+];
+$('saved').innerHTML = SAVED.map(([t, q], i) => `<button type="button" data-i="${i}"><b>${t}</b><span>${esc(q.split('\n').find(l => !l.startsWith('--')))}</span></button>`).join('');
+$('saved').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) runSql(SAVED[b.dataset.i][1], SAVED[b.dataset.i][2]); });
+
+// ---- editor with highlighting
+const KW = 'SELECT|FROM|WHERE|AND|OR|NOT|IN|AS|ORDER|BY|GROUP|HAVING|LIMIT|JOIN|LEFT|RIGHT|INNER|OUTER|ON|UPDATE|SET|INSERT|INTO|VALUES|DELETE|CASE|WHEN|THEN|ELSE|END|DESC|ASC|DISTINCT|TRUE|FALSE|NULL|IS|LIKE|BETWEEN|EXPLAIN|UNION|ALL|CREATE|TABLE|DROP|COUNT|SUM|AVG|MIN|MAX|ROUND';
+const TOK = new RegExp(`(--[^\\n]*)|('(?:[^']|'')*'?)|(\\b\\d+(?:\\.\\d+)?\\b)|(\\b(?:${KW})\\b)|(\\b[A-Za-z_]\\w*(?=\\s*\\())`, 'gi');
+function highlight(src) {
+  let out = '', last = 0, m; TOK.lastIndex = 0;
+  while ((m = TOK.exec(src))) {
+    out += esc(src.slice(last, m.index));
+    const cls = m[1] ? 'com' : m[2] ? 'str' : m[3] ? 'num' : m[4] ? 'kw' : 'fn';
+    out += `<span class="t-${cls}">${esc(m[0])}</span>`; last = TOK.lastIndex;
+  }
+  return out + esc(src.slice(last)) + '\n';
+}
+const ta = $('sql'), hl = $('hl');
+const paint = () => { hl.innerHTML = highlight(ta.value); hl.scrollTop = ta.scrollTop; hl.scrollLeft = ta.scrollLeft; };
+ta.addEventListener('input', paint);
+ta.addEventListener('scroll', () => { hl.scrollTop = ta.scrollTop; hl.scrollLeft = ta.scrollLeft; });
+ta.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); runSql(); }
+  else if (e.key === 'Tab' && !e.shiftKey) { e.preventDefault(); ta.setRangeText('  ', ta.selectionStart, ta.selectionEnd, 'end'); paint(); }
+});
+$('run').onclick = () => runSql();
+$('hero-run').onclick = () => { runSql(SAVED[0][1], SAVED[0][2]); $('studio-h').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); };
+$('reset').onclick = () => { if (ok) { seedDb(); schema(); } $('res').innerHTML = '<p class="meta"><span class="ok">Database reset to the CV.</span></p>'; };
+
+// ---- results
+const isNum = v => typeof v === 'number' && isFinite(v);
+const fmt = v => !isNum(v) ? v : Number.isInteger(v) ? v.toLocaleString('en-US') : Math.abs(v) < 1e-3 && v !== 0 ? v.toExponential(2) : +v.toFixed(4);
+function grid(rows) {
+  const cols = [...new Set(rows.flatMap(r => Object.keys(r)))].filter(c => !c.startsWith('$'));
+  const cell = v => v == null ? `<td class="nl">NULL</td>` : typeof v === 'boolean' ? `<td class="b">${v}</td>` : isNum(v) ? `<td class="n">${fmt(v)}</td>` : `<td>${esc(v)}</td>`;
+  return `<div class="gridw"><table class="rs"><thead><tr>${cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.slice(0, 500).map(r => `<tr>${cols.map(c => cell(r[c])).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+function chart(rows) {
+  if (rows.length < 2) return '';
+  const cols = Object.keys(rows[0]), nums = cols.filter(c => rows.every(r => isNum(r[c]))), strs = cols.filter(c => !nums.includes(c) && rows.every(r => typeof r[c] === 'string'));
+  if (nums.length >= 2 && rows.length >= 20 && nums[0] === cols[0]) { // line: first column is the x axis
+    const xs = rows.map(r => r[cols[0]]), ser = nums.slice(1, 4), W = 600, H = 200, x0 = Math.min(...xs), x1 = Math.max(...xs);
+    const colr = ['var(--bar)', 'var(--s2)', 'var(--s3)'];
+    const lines = ser.map((c, k) => { const v = rows.map(r => r[c]), lo = Math.min(...v), hi = Math.max(...v), rg = hi - lo || 1;
+      return `<polyline fill="none" stroke="${colr[k]}" stroke-width="1.8" points="${rows.map((r, i) => `${(20 + (xs[i] - x0) / (x1 - x0 || 1) * (W - 30)).toFixed(1)},${(H - 24 - (r[c] - lo) / rg * (H - 40)).toFixed(1)}`).join(' ')}"/>`; }).join('');
+    const legend = ser.map((c, k) => `<text x="${24 + k * 90}" y="14" style="fill:${colr[k]}">— ${esc(c)}</text>`).join('');
+    return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart of ${esc(ser.join(', '))}">${legend}<line x1="20" x2="${W - 10}" y1="${H - 24}" y2="${H - 24}" stroke="var(--line)"/><text x="20" y="${H - 8}">${x0}</text><text x="${W - 10}" y="${H - 8}" text-anchor="end">${x1} (${esc(cols[0])}, each series scaled to its own range)</text>${lines}</svg>`;
+  }
+  if (strs.length && nums.length && rows.length <= 25) { // bars
+    const lab = strs[0], val = nums[0], max = Math.max(...rows.map(r => r[val])) || 1, bh = 24, W = 600, LW = 210, H = rows.length * bh + 8;
+    return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Bar chart of ${esc(val)} by ${esc(lab)}">${rows.map((r, i) => {
+      const w = Math.max(2, r[val] / max * (W - LW - 70)), y = i * bh + 4, t = String(r[lab]);
+      return `<text x="${LW - 8}" y="${y + 15}" text-anchor="end">${esc(t.length > 30 ? t.slice(0, 29) + '…' : t)}</text><rect x="${LW}" y="${y + 3}" width="${w.toFixed(1)}" height="${bh - 8}" rx="3" fill="var(--bar)" opacity="${i ? .55 : 1}"/><text class="val" x="${LW + w + 6}" y="${y + 15}">${fmt(r[val])}</text>`; }).join('')}</svg>`;
+  }
+  return '';
+}
+const PLAN = `                              QUERY PLAN
+------------------------------------------------------------------------
+ Hash Join  (cost=0.00..1.5Cr rows=1 width=boardroom+spreadsheet)
+   Hash Cond: (boardroom.question = spreadsheet.answer)
+   ->  Seq Scan on boardroom  (demos=10..15/month, states=3)
+   ->  Hash
+         ->  Index Scan using stats_idx on spreadsheet  (n=10,000)
+               Filter: (signal IS NOT spurious)
+               Rows Removed by Filter: 1 regression that lied
+ Planning Time: 3 years at a HealthTech AI startup
+ Execution Time: available immediately`;
+
+let qn = 0, walkN = 0;
+function runSql(src, answer) {
+  if (src != null) { ta.value = src; paint(); }
+  const text = ta.value.trim(), out = $('res');
+  if (!text) return;
+  $('q-count').textContent = `${++qn} quer${qn === 1 ? 'y' : 'ies'} run`;
+  if (/^\\d\b/.test(text)) { // psql-style table list
+    out.innerHTML = `<p class="meta"><span class="ok">\\d</span><span>${Object.keys(DATA).length} relations</span></p>` + grid(Object.entries(DATA).map(([t, d]) => ({ table: t, columns: Object.keys(d.cols).length, rows: ok ? alasql.tables[t]?.data.length ?? 0 : d.rows.length })));
+    unlock('first'); return;
+  }
+  if (/^EXPLAIN\b.*\bali\b/i.test(text)) { out.innerHTML = `<p class="meta"><span class="ok">EXPLAIN</span><span>estimated, not measured</span></p><pre class="plan">${esc(PLAN)}</pre>`; unlock('first'); return; }
+  if (!ok) { out.innerHTML = `<p class="err">The SQL engine did not load, so queries can't run here. The plain view below has everything.</p>`; return; }
+  let sql = text, walk = null;
+  sql = sql.replace(/SPURIOUS\s*\(\s*(\d+)\s*\)/gi, (m, n) => { // build a fresh pair of random walks as a temp table
+    n = Math.max(20, Math.min(2000, +n)); const name = `_walk${++walkN}`; let x = 0, y = 0; const rows = [];
+    for (let i = 1; i <= n; i++) { x += gauss(); y += gauss(); rows.push({ month: i, x: +x.toFixed(3), y: +y.toFixed(3) }); }
+    alasql(`CREATE TABLE ${name}`); alasql.tables[name].data = rows; walk = name; return name;
+  });
+  const t0 = performance.now();
+  try {
+    const nStmt = alasql.parse(sql).statements.length, res = alasql(sql), last = nStmt > 1 ? res[res.length - 1] : res, ms = (performance.now() - t0).toFixed(1);
+    unlock('first');
+    if (/\bJOIN\b/i.test(sql)) unlock('join');
+    if (/\bGROUP\s+BY\b/i.test(sql)) unlock('group');
+    if (!Array.isArray(last)) { out.innerHTML = `<p class="meta"><span class="ok">OK</span><span>${nStmt} statement${nStmt > 1 ? 's' : ''}</span><span>${typeof last === 'number' ? last + ' rows affected' : 'done'}</span><span>${ms} ms</span></p>`; schema(); return; }
+    let note = '';
+    if (last.some(r => r && r.verdict === 'REJECT H0')) { unlock('h0'); note = 'H₀ rejected at α = 0.01. Ali is not just another MBA graduate. Next: SELECT HIRE();'; }
+    if (last.length > 2 && last.every(r => isNum(r.x) && isNum(r.y))) {
+      const x = last.map(r => r.x), y = last.map(r => r.y), d = a => a.slice(1).map((v, i) => v - a[i]), rl = r2(x, y), rd = r2(d(x), d(y));
+      note = `R² in levels ${rl.toFixed(2)} · R² in changes ${rd.toFixed(2)} · ` + (rl > .3 && rd < .05 ? `spurious: x "explains" ${Math.round(rl * 100)}% of y, and none of it is real.` : 'this pair is honest. Run it again.');
+      if (rl > .3 && rd < .05) unlock('spur');
+    }
+    let say = ''; try { say = answer && last.length ? answer(last) : ''; } catch (_) { say = ''; } // an edited query may not fit its sentence
+    out.innerHTML = (say ? `<p class="answer">${esc(say)}</p><p class="meta">The SQL that answered it is in the editor above. No need to touch it.</p>` : '') + `<p class="meta"><span class="ok">OK</span><span>${last.length} row${last.length === 1 ? '' : 's'}</span><span>${ms} ms</span>${nStmt > 1 ? `<span>${nStmt} statements</span>` : ''}</p>${note ? `<p class="note">${esc(note)}</p>` : ''}${chart(last)}${last.length ? grid(last) : '<p class="meta">(0 rows)</p>'}`;
+    if (/\b(UPDATE|INSERT|DELETE|DROP|CREATE)\b/i.test(sql)) schema();
+  } catch (err) {
+    out.innerHTML = `<p class="meta"><span class="er">ERROR</span><span>${(performance.now() - t0).toFixed(1)} ms</span></p><p class="err">${esc(err.message || err)}\nHINT: \\d lists the tables. Saved queries on the right are known good.</p>`;
+  } finally {
+    if (walk) alasql(`DROP TABLE IF EXISTS ${walk}`);
+  }
+}
+
+// ---- plain view from the same data
+const D = DATA;
+$('cv').innerHTML = `
+  <div class="card"><h3>Experience</h3><ul>${D.experience.rows.slice().reverse().map(r => `<li><b>${esc(r.role)}</b><span>${esc(r.company)} · ${r.start_month} to ${r.end_month} · ${r.months} months</span></li>`).join('')}</ul></div>
+  <div class="card"><h3>Projects</h3><ul>${D.projects.rows.map(r => `<li><b>${esc(r.title)}</b><span>${esc(r.domain)} · n = ${r.n_obs.toLocaleString('en-US')} · ${esc(r.verdict)}</span></li>`).join('')}</ul></div>
+  <div class="card"><h3>Numbers</h3><ul>${D.metrics.rows.map(r => `<li><b>${fmt(r.amount)} ${esc(r.unit)}</b><span>${esc(r.context)}</span></li>`).join('')}</ul></div>
+  <div class="card"><h3>Education</h3><ul>${D.education.rows.map(r => `<li><b>${esc(r.degree)}</b><span>${esc(r.school)} · ${r.start_year}–${r.end_year}${r.progress_pct < 100 ? ` · ${r.progress_pct}% complete` : ''}</span></li>`).join('')}</ul></div>
+  <div class="card"><h3>Awards</h3><ul>${D.achievements.rows.map(r => `<li><b>${esc(r.outcome)}</b><span>${esc(r.award)} · ${esc(r.venue)} · ${r.award_year}</span></li>`).join('')}</ul></div>
+  <div class="card"><h3>Tools</h3><div class="chips">${D.skills.rows.map(r => `<span>${esc(r.skill)}</span>`).join('')}</div><p style="color:var(--muted);font-size:13px">Status: ${esc(D.contact.rows[0].status)}, ${esc(D.contact.rows[0].city)}, ${esc(D.contact.rows[0].visa)} visa.</p></div>`;
+
+// ---- copy email
+$('copy-email').addEventListener('click', e => {
+  const b = e.currentTarget, node = $('email');
+  navigator.clipboard.writeText(node.textContent).then(() => b.textContent = 'Copied', () => {
+    const r = document.createRange(); r.selectNodeContents(node); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = 'Selected';
+  });
+});
+
+// ---- boot: open on a real query so the first frame shows the studio working
+if (ok) seedDb();
+schema();
+quiet = true;
+if (ok) runSql(SAVED[1][1], SAVED[1][2]); else { ta.value = SAVED[1][1]; paint(); runSql(); }
+quiet = false; qn = 0; $('q-count').textContent = 'click a question, or edit and ▶ Run';
+</script>
+</body>
+</html>
