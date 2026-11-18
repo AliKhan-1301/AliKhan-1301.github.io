@@ -450,6 +450,9 @@ class Dots {
     this.resize(); new ResizeObserver(() => this.resize()).observe(cv);
     const at = e => { const r = cv.getBoundingClientRect(); this.ptr = [e.clientX - r.left, e.clientY - r.top]; this.ptrT = performance.now(); this.kick(); };
     cv.addEventListener('pointermove', at); cv.addEventListener('pointerdown', at); cv.addEventListener('pointerleave', () => this.ptr = null);
+    // iOS cancels pointer events once a swipe starts scrolling; touch events keep coming, so the dots still scatter under the finger
+    const touch = e => { if (e.touches[0]) at(e.touches[0]); };
+    cv.addEventListener('touchstart', touch, { passive: true }); cv.addEventListener('touchmove', touch, { passive: true });
   }
   resize() {
     const W = this.cv.clientWidth, H = this.cv.clientHeight; if (!W || !H) return;
@@ -510,8 +513,10 @@ function activate(i) {
   $('cv').setAttribute('aria-label', st.dataset.label);
   $('prog').style.width = `${(i + 1) / steps.length * 100}%`;
 }
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) activate(steps.indexOf(e.target)); }), { rootMargin: '-45% 0px -45% 0px' });
-steps.forEach(s => io.observe(s));
+// the active chapter is the last one whose top has crossed the reading line (just under the pinned chart on phones);
+// a plain scroll check, because iOS Safari is unreliable with IntersectionObserver's negative rootMargin
+const pickStep = () => { const line = innerHeight * (innerWidth < 900 ? .55 : .5); let k = 0; steps.forEach((s, i) => { if (s.getBoundingClientRect().top <= line) k = i; }); activate(k); };
+addEventListener('scroll', pickStep, { passive: true }); addEventListener('resize', pickStep);
 new IntersectionObserver(([e]) => { if (!e.isIntersecting) $('prog').style.width = '0'; else if (cur >= 0) $('prog').style.width = `${(cur + 1) / steps.length * 100}%`; }).observe($('story'));
 const refresh = name => { if (story.layout === name) story.set(name, params(name)); if (play.layout === name) play.set(name, params(name)); };
 
@@ -592,7 +597,7 @@ $('spell').addEventListener('submit', e => { e.preventDefault(); const w = $('wo
   $('pl').querySelectorAll('[data-p]').forEach(x => x.classList.remove('on')); play.set('text', { text: w }); });
 
 // ---- boot after the fonts land, so the dots spell in the right face
-(document.fonts ? document.fonts.load('700 100px "IBM Plex Sans"').catch(() => {}) : Promise.resolve()).then(() => { if (cur < 0) activate(0); else { const c = cur; cur = -1; activate(c); } });
+(document.fonts ? document.fonts.load('700 100px "IBM Plex Sans"').catch(() => {}) : Promise.resolve()).then(() => { cur = -1; pickStep(); });
 
 // ---- copy email
 $('copy').addEventListener('click', e => { const b = e.currentTarget, node = $('email');
