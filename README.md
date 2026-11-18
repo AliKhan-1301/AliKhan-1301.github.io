@@ -13,7 +13,13 @@ The main page tells one story with one canvas of 10,000 dots, one per customer i
 5. **Hypothesis test:** "Am I just another MBA graduate?" Admit evidence and the p-value tail shrinks.
 6. **₹1.5 Cr**, **?** and **ALI:** the dots spell the seed raise, frame a question game, and sit beside the career timeline.
 
-Then **free play**: drag through the dots, switch charts, or type a word and watch 10,000 dots spell it.
+Then **the work, in full**: the three projects behind the story, each with its findings and a link to the full analysis:
+
+- [bank-churn-analysis](https://github.com/AliKhan-1301/bank-churn-analysis): what drives 10,000 bank customers to leave (Python, Power BI)
+- [lt-foods-equity-research](https://github.com/AliKhan-1301/lt-foods-equity-research): ratio analysis, peer comparison, beta and CAPM (Excel, Capital IQ)
+- [wti-cpi-econometrics](https://github.com/AliKhan-1301/wti-cpi-econometrics): crude oil and US CPI, a spurious regression caught by cointegration testing (Stata)
+
+And **free play**: drag through the dots, switch charts, or type a word and watch 10,000 dots spell it.
 
 ## More builds
 
@@ -27,6 +33,7 @@ Static HTML, CSS and plain JavaScript, with no build step and no tracking. The d
 
 ## Contact
 
+- CV: [Ali-Khan-CV.pdf](https://alikhan-1301.github.io/Ali-Khan-CV.pdf)
 - Email: khanali1942@gmail.com
 - LinkedIn: [ali-khan-strategy](https://linkedin.com/in/ali-khan-strategy)
 - GitHub: [AliKhan-1301](https://github.com/AliKhan-1301)

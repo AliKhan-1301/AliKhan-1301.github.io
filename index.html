@@ -106,6 +106,19 @@ button, input { font: inherit; color: inherit; }
 .tools { display: flex; flex-wrap: wrap; gap: 6px; }
 .tools span { font: 400 12px var(--mono); border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; }
 
+.roles { display: grid; gap: 2px; font: 500 15px var(--sans); color: var(--ink); border-left: 2px solid var(--signal); padding-left: 12px; }
+.roles span { font: 400 12.5px var(--mono); color: var(--muted); }
+.gh { font: 500 13px var(--mono); color: var(--signal); text-decoration: none; }
+.gh:hover { text-decoration: underline; text-underline-offset: 4px; }
+.work { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.proj { border: 1px solid var(--line); border-radius: 18px; padding: 22px; display: grid; gap: 14px; align-content: start; background: var(--paper); transition: transform .18s, border-color .18s; }
+.proj:hover { transform: translateY(-2px); border-color: var(--ink); }
+.proj h3 { font-size: 1.55rem; line-height: 1.1; }
+.proj ul { margin: 0; padding-left: 18px; display: grid; gap: 7px; font-size: 14.5px; color: var(--muted); }
+.proj li::marker { color: var(--signal); }
+.proj li b { color: var(--ink); font-weight: 500; }
+@media (max-width: 980px) { .work { grid-template-columns: 1fr; } }
+
 /* play */
 section.s { padding-block: 110px; border-top: 1px solid var(--line); }
 .s-head { display: grid; gap: 12px; margin-bottom: 28px; max-width: 720px; }
@@ -156,7 +169,7 @@ footer .wrap { padding-block: 22px 30px; display: flex; flex-wrap: wrap; gap: 6p
 <div class="prog" id="prog" aria-hidden="true"></div>
 <header class="top g"><div class="wrap">
   <a class="mark" href="#s0">ALI KHAN <i>/ 10,000</i></a>
-  <nav class="nav" aria-label="Sections"><a href="#s1">Story</a><a href="#play">Play</a><a href="#more">More</a><a href="#contact">Contact</a></nav>
+  <nav class="nav" aria-label="Sections"><a href="#s1">Story</a><a href="#work">Work</a><a href="#play">Play</a><a href="#contact">Contact</a><a href="https://alikhan-1301.github.io/Ali-Khan-CV.pdf" target="_blank" rel="noopener">CV ↗</a></nav>
 </div></header>
 
 <main>
@@ -168,7 +181,8 @@ footer .wrap { padding-block: 22px 30px; display: flex; flex-wrap: wrap; gap: 6p
         <p class="kick">Business &amp; data analyst · Dubai · <b>available now</b></p>
         <h1>10,000 dots. <em>One analyst.</em></h1>
         <p class="lead">I'm Ali Khan. Every chart on this page is drawn with the same 10,000 dots. Scroll, and watch them answer questions.</p>
-        <div class="row"><a class="btn solid" href="#s1">Start the story ↓</a><a class="btn" href="#contact">Skip to contact</a></div>
+        <p class="roles">Open to business analyst, BI, marketing-analytics and strategy roles in Dubai<span>SQL · Python · Power BI · Excel · Stata</span></p>
+        <div class="row"><a class="btn solid" href="#s1">Start the story ↓</a><a class="btn" href="https://alikhan-1301.github.io/Ali-Khan-CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a></div>
       </div></section>
 
       <section class="step" id="s1" data-layout="grid" data-label="10,000 dots in a 100 by 100 grid"><div class="card">
@@ -181,8 +195,9 @@ footer .wrap { padding-block: 22px 30px; display: flex; flex-wrap: wrap; gap: 6p
         <p class="kick">02 · Churn</p>
         <h2>About <em>1 in 3</em> German customers left.</h2>
         <p>Chi-square, t-tests, ANOVA and regression on all 10,000. Churn ran at <b>≈32% in Germany</b>, roughly double Spain (≈17%) and France (≈16%), and concentrated in older, higher-balance customers.</p>
-        <p>Delivered as a Power BI dashboard and <b>5 ranked retention moves</b>.</p>
-        <p class="src">Each block shows the share of that country's customers who left, not the country's size.</p>
+        <p>The sharper finding: German customers hold <b>almost double the average balance</b>, so the bank is losing its largest accounts fastest. Delivered as a Power BI dashboard and <b>5 ranked retention moves</b>.</p>
+        <a class="gh" href="https://github.com/AliKhan-1301/bank-churn-analysis" target="_blank" rel="noopener">Full analysis on GitHub ↗</a>
+        <p class="src">A public 10,000-customer bank churn dataset. Each block shows the share of that country's customers who left, not the country's size.</p>
       </div></section>
 
       <section class="step" id="s3" data-layout="walks" data-label="Two random walks drawn in dots"><div class="card">
@@ -191,7 +206,7 @@ footer .wrap { padding-block: 22px 30px; display: flex; flex-wrap: wrap; gap: 6p
         <p>Both are pure random noise, 135 months each. Compare raw values and they often look related; compare month-to-month changes and the link vanishes.</p>
         <p>I caught this trap in real data: oil prices and inflation, 135 months, <b>R² 0.42 and significant, but not cointegrated</b>. A fit that meant nothing.</p>
         <div class="stats" aria-live="polite"><div id="w-lv"><b class="num" id="r2l">–</b><span>R² in levels</span></div><div><b class="num" id="r2d">–</b><span>R² in changes</span></div><div><b class="num" id="fooled">–</b><span>draws fooled</span></div></div>
-        <div class="row"><button class="btn sig-b" id="redraw" type="button">Draw two new lines</button></div>
+        <div class="row"><button class="btn sig-b" id="redraw" type="button">Draw two new lines</button><a class="gh" href="https://github.com/AliKhan-1301/wti-cpi-econometrics" target="_blank" rel="noopener">The oil and CPI study ↗</a></div>
       </div></section>
 
       <section class="step" id="s4" data-layout="decoy" data-label="Dots split between subscription options, showing the decoy effect"><div class="card">
@@ -210,6 +225,7 @@ footer .wrap { padding-block: 22px 30px; display: flex; flex-wrap: wrap; gap: 6p
         <div class="chips" id="ex" role="group" aria-label="Evidence"></div>
         <div class="pval" aria-live="polite"><b class="num" id="pv">p = 0.500</b><span class="verdict" id="vd">FAIL TO REJECT</span></div>
         <div class="row"><button class="btn sig-b" id="runall" type="button">Run the full test</button></div>
+        <p class="src">Tongue in cheek: the evidence weights are mine. The real hypothesis tests are in the churn and oil studies below.</p>
       </div></section>
 
       <section class="step" id="s6" data-layout="text" data-text="₹1.5 Cr" data-label="Dots spelling ₹1.5 Cr"><div class="card">
@@ -239,6 +255,7 @@ footer .wrap { padding-block: 22px 30px; display: flex; flex-wrap: wrap; gap: 6p
           <li><span>Awards</span><b>Hult Prize regional finalist, Kuala Lumpur</b>B-Plan winner, IBS Hyderabad</li>
         </ul>
         <div class="tools"><span>Python</span><span>SQL</span><span>Power BI</span><span>Excel</span><span>Tableau</span><span>Stata</span><span>Capital IQ</span><span>Dataiku ×3</span></div>
+        <p class="src">Certified: Dataiku Core Designer, Advanced Designer and ML Practitioner. Job simulations: Deloitte Australia data analytics, Tata GenAI data analytics. McKinsey.org Forward Program.</p>
       </div></section>
 
       <section class="step" id="s9" data-layout="text" data-text="SAY HI" data-label="Dots spelling SAY HI"><div class="card">
@@ -249,6 +266,51 @@ footer .wrap { padding-block: 22px 30px; display: flex; flex-wrap: wrap; gap: 6p
       </div></section>
     </div>
   </div>
+
+  <section class="s g" id="work" aria-labelledby="work-h"><div class="wrap">
+    <div class="s-head">
+      <p class="kick">The work, in full</p>
+      <h2 id="work-h">Three projects. <em>Questions first.</em></h2>
+      <p>Each one starts with the business question, then the numbers that answer it. The full write-ups, code and charts are on GitHub.</p>
+    </div>
+    <div class="work">
+      <article class="proj">
+        <p class="kick">Retail banking · Python, Power BI</p>
+        <h3>What drives bank customers to leave?</h3>
+        <ul>
+          <li><b>20.4%</b> of 10,000 customers left, and the exits are concentrated.</li>
+          <li><b>Germany: 32.4%</b>, twice France and Spain, on almost double the average balance.</li>
+          <li>Churn peaks at <b>56%</b> for ages 51 to 60.</li>
+          <li><b>Two products</b> is the stable point (7.6% churn); 86% of the 326 customers with three or four products left.</li>
+          <li>Inactive members leave at <b>26.9%</b>, against 14.3% for active ones.</li>
+        </ul>
+        <a class="gh" href="https://github.com/AliKhan-1301/bank-churn-analysis" target="_blank" rel="noopener">Read the analysis ↗</a>
+      </article>
+      <article class="proj">
+        <p class="kick">Equity research · Excel, Capital IQ</p>
+        <h3>Is LT Foods worth buying?</h3>
+        <ul>
+          <li>EPS rose <b>47.3%</b> on 12.1% revenue growth (FY2022-23 to FY2023-24).</li>
+          <li>Long-term debt fell from <b>₹260.9 Cr to ₹10.5 Cr</b>.</li>
+          <li>Return on equity <b>17.7%</b>, against 15.0% at peer KRBL.</li>
+          <li>Beta and a CAPM return from 105 weekly returns, then stress tests on export bans, FX and rates.</li>
+          <li>Recommendation: <b>BUY</b>.</li>
+        </ul>
+        <a class="gh" href="https://github.com/AliKhan-1301/lt-foods-equity-research" target="_blank" rel="noopener">Read the report ↗</a>
+      </article>
+      <article class="proj">
+        <p class="kick">Econometrics · Stata</p>
+        <h3>Does crude oil drive US consumer prices?</h3>
+        <ul>
+          <li>135 months of WTI crude and US CPI, Jan 2015 to Apr 2026.</li>
+          <li>They look related: correlation <b>0.65</b>, and the regression is highly significant.</li>
+          <li>Unit-root tests show both series are non-stationary.</li>
+          <li>Engle-Granger finds <b>no cointegration</b>, so the fit is most likely spurious.</li>
+        </ul>
+        <a class="gh" href="https://github.com/AliKhan-1301/wti-cpi-econometrics" target="_blank" rel="noopener">Read the study ↗</a>
+      </article>
+    </div>
+  </div></section>
 
   <section class="s g" id="play" aria-labelledby="play-h"><div class="wrap">
     <div class="s-head">
