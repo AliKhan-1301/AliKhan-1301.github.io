@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Ali Khan: business and data analyst in Dubai who reads data and the people behind it. Run three live behavioural experiments and see your own attention, measured.">
+<meta name="theme-color" content="#080b18">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Right Question · Ali Khan, Business & Data Analyst">
+<meta property="og:description" content="An analyst is only as good as the questions he asks. Take part in three live experiments.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080b18'/%3E%3Cpath d='M6 32 Q32 8 58 32 Q32 56 6 32Z' fill='none' stroke='%23d6b25e' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23d6b25e'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23080b18'/%3E%3C/svg%3E">
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>The Right Question</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,300;1,9..144,500&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a night-observatory page. A watching eye whose iris is a radial chart of the CV; two lenses (people, data)
+   meeting at "the right question"; three live experiments run on the visitor; four case files read through both lenses;
+   the visitor's own attention, measured, as the close. One committed dark look. */
+:root {
+  color-scheme: dark;
+  --night: #080b18; --night-2: #0e1328; --night-3: #151b36; --line: #262d4f; --ivory: #f2ebdc; --muted: #9aa0b8;
+  --gold: #d6b25e; --gold-2: #f0d48a; --teal: #4fc3b4; --rose: #e0787a;
+  --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --sans: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { background: var(--night); color: var(--ivory); font: 400 16.5px/1.6 var(--sans); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--night); }
+.g { padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1180px; margin: 0 auto; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; text-wrap: balance; letter-spacing: -.01em; }
+a { color: var(--gold-2); text-underline-offset: 3px; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.kick { font: 500 11.5px var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+.lead { color: var(--muted); max-width: 60ch; font-size: 1.05rem; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 11px 20px; border-radius: 999px; border: 1px solid var(--gold); background: transparent; color: var(--gold-2); cursor: pointer; font: 600 14px var(--sans); letter-spacing: .02em; text-decoration: none; transition: transform .15s, background .15s, color .15s; }
+.btn:hover { transform: translateY(-2px); background: rgba(214, 178, 94, .12); }
+.btn:active { transform: translateY(1px) scale(.98); }
+.btn.gold { background: var(--gold); color: var(--night); }
+.btn.gold:hover { background: var(--gold-2); }
+.btn:disabled { opacity: .45; cursor: default; transform: none; }
+section.s { padding-block: 110px; border-top: 1px solid var(--line); }
+.s-head { display: grid; gap: 14px; margin-bottom: 44px; max-width: 760px; }
+.s-head h2 { font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.02; }
+.s-head h2 em { font-style: italic; color: var(--gold-2); font-weight: 300; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: center; padding-block: 64px 90px; min-height: min(92vh, 900px); }
+.hero h1 { font-size: clamp(2.8rem, 6.6vw, 5.8rem); line-height: .98; font-weight: 300; letter-spacing: -.025em; }
+.hero h1 em { font-style: italic; color: var(--gold-2); }
+.hero .who { margin-top: 26px; display: grid; gap: 6px; }
+.hero .who b { font: 600 1.15rem var(--sans); }
+.hero .ctl { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
+.eye-wrap { position: relative; display: grid; place-items: center; }
+.eye { width: min(100%, 520px); height: auto; overflow: visible; }
+.eye .lid { fill: none; stroke: var(--gold); stroke-width: 1.4; }
+.eye .lash { stroke: var(--gold); stroke-width: 1; opacity: .5; }
+.eye text { font: 500 9px var(--mono); fill: var(--muted); letter-spacing: .12em; }
+#pupil { transition: r .35s cubic-bezier(.3,1.4,.5,1); }
+.eye-note { position: absolute; bottom: -8px; font: 400 12px var(--mono); color: var(--muted); text-align: center; }
+
+/* lenses */
+.lenses { display: grid; grid-template-columns: 1fr 1.1fr 1fr; gap: 0; align-items: stretch; }
+.lens { padding: 28px; border: 1px solid var(--line); background: var(--night-2); display: grid; gap: 16px; align-content: start; transition: border-color .2s, transform .2s; }
+.lens:hover { border-color: var(--gold); transform: translateY(-2px); }
+.lens:first-child { border-radius: 18px 0 0 18px; } .lens:last-child { border-radius: 0 18px 18px 0; }
+.lens h3 { font-size: 1.6rem; }
+.lens ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.lens li { display: grid; gap: 2px; font-size: 15px; }
+.lens li span { color: var(--muted); font-size: 14px; }
+.lens.mid { background: radial-gradient(120% 90% at 50% 0%, rgba(214, 178, 94, .18), transparent 60%), var(--night-3); border-color: var(--gold); text-align: center; align-content: center; justify-items: center; gap: 18px; }
+.lens.mid h3 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); font-style: italic; font-weight: 300; color: var(--gold-2); }
+.lens.mid p { color: var(--muted); max-width: 32ch; }
+.venn { width: 180px; height: auto; }
+
+/* experiments */
+.lab { display: grid; gap: 22px; }
+.exp { border: 1px solid var(--line); border-radius: 20px; background: var(--night-2); padding: clamp(20px, 3vw, 36px); display: grid; grid-template-columns: 260px 1fr; gap: 32px; }
+.exp-meta { display: grid; gap: 10px; align-content: start; }
+.exp-meta h3 { font-size: 1.9rem; line-height: 1.1; }
+.exp-meta p { color: var(--muted); font-size: 14.5px; }
+.exp-body { display: grid; gap: 18px; align-content: start; min-width: 0; }
+.ask { font: 400 clamp(1.3rem, 2.4vw, 1.7rem)/1.3 var(--serif); }
+.ask b { font-weight: 700; color: var(--gold-2); }
+.opts { display: grid; gap: 10px; }
+.opts.three { grid-template-columns: repeat(3, 1fr); }
+.opt { text-align: left; border: 1px solid var(--line); background: var(--night-3); border-radius: 14px; padding: 16px; cursor: pointer; display: grid; gap: 6px; transition: border-color .15s, transform .15s, background .15s; min-width: 0; }
+.opt:hover:not(:disabled) { border-color: var(--gold); transform: translateY(-2px); }
+.opt:active:not(:disabled) { transform: scale(.98); }
+.opt b { font: 700 1.6rem var(--serif); color: var(--gold-2); }
+.opt span { font-size: 14px; color: var(--muted); }
+.opt.picked { border-color: var(--gold); background: rgba(214, 178, 94, .12); }
+.opt:disabled { cursor: default; }
+.opt.best { border-color: var(--teal); }
+.opt.bad { opacity: .75; }
+.opt .why { display: none; font-size: 13.5px; color: var(--ivory); border-top: 1px dashed var(--line); padding-top: 8px; margin-top: 2px; }
+.opt .rank { display: none; font: 500 11px var(--mono); letter-spacing: .1em; }
+.revealed .opt .why, .revealed .opt .rank { display: block; }
+.reveal { display: grid; gap: 14px; border-left: 2px solid var(--gold); padding-left: 18px; }
+.reveal p { color: var(--ivory); }
+.reveal .src { font: 400 12px var(--mono); color: var(--muted); }
+.bars { display: grid; gap: 8px; font-size: 13.5px; }
+.bars .row { display: grid; grid-template-columns: 150px 1fr 48px; gap: 10px; align-items: center; }
+.bars .row i { height: 12px; border-radius: 6px; background: var(--line); position: relative; overflow: hidden; }
+.bars .row i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w, 0%); background: var(--c, var(--gold)); border-radius: 6px; transition: width .8s cubic-bezier(.2,.7,.2,1); }
+.bars .row em { font-style: normal; font: 500 13px var(--mono); text-align: right; }
+.bars .cap { font: 500 11px var(--mono); letter-spacing: .1em; color: var(--muted); text-transform: uppercase; margin-top: 6px; }
+.slider { display: grid; gap: 10px; }
+.slider input[type=range] { width: 100%; accent-color: var(--gold); }
+.slider .val { font: 300 2.6rem var(--serif); color: var(--gold-2); }
+.scale { position: relative; height: 70px; margin-top: 6px; }
+.scale .axis { position: absolute; left: 0; right: 0; top: 34px; height: 1px; background: var(--line); }
+.scale .pin { position: absolute; top: 18px; transform: translateX(-50%); display: grid; justify-items: center; gap: 4px; font: 500 11px var(--mono); white-space: nowrap; }
+.scale .pin i { width: 12px; height: 12px; border-radius: 50%; }
+.score { font: 500 13px var(--mono); color: var(--muted); }
+.score b { color: var(--gold-2); }
+
+/* cases */
+.cases { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.case { border: 1px solid var(--line); border-radius: 20px; background: var(--night-2); padding: 28px; display: grid; gap: 18px; align-content: start; transition: transform .2s, border-color .2s; }
+.case:hover { transform: translateY(-2px); border-color: var(--gold); }
+.case h3 { font-size: 1.7rem; line-height: 1.1; }
+.case .tag { font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.dual { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.dual div { display: grid; gap: 6px; align-content: start; }
+.dual .h { font: 500 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+.dual .h.p { color: var(--rose); } .dual .h.d { color: var(--teal); }
+.dual p { font-size: 14.5px; color: var(--ivory); }
+.case .out { font: italic 400 1.1rem/1.4 var(--serif); color: var(--gold-2); border-top: 1px solid var(--line); padding-top: 14px; }
+
+/* attention */
+.attn { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+.attn .bars .row { grid-template-columns: 170px 1fr 56px; }
+.attn-read { font: 300 clamp(1.4rem, 2.6vw, 2rem)/1.3 var(--serif); }
+.attn-read b { font-weight: 500; color: var(--gold-2); }
+.privacy { font: 400 12px var(--mono); color: var(--muted); }
+
+/* close */
+.close { text-align: center; display: grid; justify-items: center; gap: 22px; }
+.close h2 { font-size: clamp(2.6rem, 7vw, 5.6rem); font-weight: 300; line-height: 1; }
+.close h2 em { font-style: italic; color: var(--gold-2); }
+.mail { font: 500 clamp(1rem, 2.6vw, 1.35rem) var(--mono); color: var(--ivory); user-select: all; word-break: break-all; }
+.links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+footer { border-top: 1px solid var(--line); color: var(--muted); font: 400 12px var(--mono); }
+footer .wrap { padding-block: 22px 30px; display: flex; flex-wrap: wrap; gap: 6px 22px; justify-content: space-between; }
+
+[data-enter] > * { animation: rise 1s cubic-bezier(.2,.7,.2,1) backwards; }
+[data-enter] > :nth-child(2) { animation-delay: .2s; }
+@keyframes rise { from { opacity: 0; transform: translateY(20px); } }
+
+@media (max-width: 980px) {
+  .hero, .attn { grid-template-columns: 1fr; }
+  .hero { min-height: 0; } .eye-wrap { order: -1; } .eye { width: min(100%, 380px); }
+  .lenses { grid-template-columns: 1fr; gap: 12px; } .lens, .lens:first-child, .lens:last-child { border-radius: 18px; }
+  .exp { grid-template-columns: 1fr; gap: 20px; }
+  .cases { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  section.s { padding-block: 72px; }
+  .opts.three { grid-template-columns: 1fr; }
+  .dual { grid-template-columns: 1fr; }
+  .bars .row, .attn .bars .row { grid-template-columns: 110px 1fr 46px; }
+  .hero .ctl .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="g" data-attn="The opening"><div class="wrap hero" data-enter>
+  <div>
+    <p class="kick">Business &amp; data analyst · marketing mind · Dubai</p>
+    <h1>An analyst is only as good as <em>the questions he asks.</em></h1>
+    <div class="who">
+      <b>Ali Khan reads data, and the people behind it.</b>
+      <p class="lead">Three years in a HealthTech AI startup across the boardroom and the spreadsheet: C-suite demos, buyer interviews, a ₹1.5 Cr seed deck. Now an MBA in AI &amp; Business Analytics. Available in Dubai, now.</p>
+    </div>
+    <div class="ctl">
+      <a class="btn gold" href="#lab">Let me read you</a>
+      <a class="btn" href="#close">Skip to contact</a>
+    </div>
+  </div>
+  <div class="eye-wrap">
+    <svg class="eye" id="eye" viewBox="0 0 520 360" role="img" aria-label="An eye that follows your pointer. Its iris is a radial chart of Ali Khan's numbers.">
+      <defs>
+        <clipPath id="almond"><path d="M20 180 Q260 -30 500 180 Q260 390 20 180Z"/></clipPath>
+        <radialGradient id="irisg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#0e1328"/><stop offset=".55" stop-color="#1c2a3f"/><stop offset="1" stop-color="#0b1020"/></radialGradient>
+      </defs>
+      <g id="lashes"></g>
+      <g clip-path="url(#almond)">
+        <rect width="520" height="360" fill="#0c1124"/>
+        <g id="iris"><circle cx="260" cy="180" r="118" fill="url(#irisg)"/><g id="spokes"></g><circle cx="260" cy="180" r="118" fill="none" stroke="var(--gold)" stroke-width="1.2" opacity=".7"/>
+          <circle id="pupil" cx="260" cy="180" r="40" fill="#020308"/><circle cx="244" cy="164" r="9" fill="#f2ebdc" opacity=".85"/></g>
+      </g>
+      <path class="lid" d="M20 180 Q260 -30 500 180 Q260 390 20 180Z"/>
+    </svg>
+    <p class="eye-note" id="eye-note">The iris is his CV, drawn as a radial chart.</p>
+  </div>
+</div></header>
+
+<main>
+  <section class="s g" aria-labelledby="lens-h" data-attn="Two lenses"><div class="wrap">
+    <div class="s-head">
+      <p class="kick">The method</p>
+      <h2 id="lens-h">Two lenses, <em>one question.</em></h2>
+      <p class="lead">Most analysts look at the numbers. Most marketers look at the people. The useful question sits where the two overlap, and that is where Ali works.</p>
+    </div>
+    <div class="lenses">
+      <div class="lens">
+        <p class="kick" style="color:var(--rose)">How people think</p>
+        <h3>Reading the room</h3>
+        <ul>
+          <li>10–15 C-suite demos a month<span>and the pushback a deck never shows</span></li>
+          <li>Buyer interviews across 3 Indian states<span>turned into roadmap priorities</span></li>
+          <li>150+ qualified leads, 2 conferences<span>pipeline built face to face</span></li>
+          <li>Pitches that won rooms<span>Hult Prize regional finalist; B-Plan winner, IBS Hyderabad</span></li>
+          <li>His own Instagram page<span>a hypothesis, a post, the numbers, then iterate</span></li>
+        </ul>
+      </div>
+      <div class="lens mid">
+        <svg class="venn" viewBox="0 0 180 120" aria-hidden="true"><circle cx="65" cy="60" r="50" fill="rgba(224,120,122,.18)" stroke="var(--rose)"/><circle cx="115" cy="60" r="50" fill="rgba(79,195,180,.18)" stroke="var(--teal)"/><text x="90" y="65" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="22" fill="var(--gold-2)">?</text></svg>
+        <h3>The right question</h3>
+        <p>Not "what happened?" but "what would make a person do that, and how would we know?"</p>
+      </div>
+      <div class="lens">
+        <p class="kick" style="color:var(--teal)">What the data says</p>
+        <h3>Testing the story</h3>
+        <ul>
+          <li>Churn model on 10,000 customers<span>chi-square, t-tests, ANOVA, regression</span></li>
+          <li>LT Foods valuation: BUY<span>13 ratios, CAPM beta, stress tests</span></li>
+          <li>A regression caught lying<span>oil and inflation, 135 months, not cointegrated</span></li>
+          <li>3-year P&amp;L, ₹1.5 Cr seed raise<span>scenario plans presented to investors</span></li>
+          <li>Python · SQL · Power BI · Excel · Stata<span>Tableau, Capital IQ, Dataiku ×3</span></li>
+        </ul>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="s g" id="lab" aria-labelledby="lab-h" data-attn="The experiments"><div class="wrap">
+    <div class="s-head">
+      <p class="kick">Three experiments · run on you</p>
+      <h2 id="lab-h">Don't take his word for it. <em>Take part.</em></h2>
+      <p class="lead">Each one takes about 20 seconds. Nothing you click leaves this page.</p>
+    </div>
+    <div class="lab">
+
+      <article class="exp" id="x-anchor">
+        <div class="exp-meta"><p class="kick">Experiment 01</p><h3>The anchor</h3><p>How one number you saw seconds ago quietly steers the next number you choose.</p></div>
+        <div class="exp-body" aria-live="polite">
+          <p class="ask">Ali helped a startup raise a seed round. Was it more or less than <b id="anchor-v">₹—</b>?</p>
+          <div class="opts" style="grid-template-columns:1fr 1fr" id="anchor-ml">
+            <button class="opt" type="button" data-ml="more"><b>More</b></button>
+            <button class="opt" type="button" data-ml="less"><b>Less</b></button>
+          </div>
+          <div class="slider" id="anchor-guess" hidden>
+            <label for="guess" class="ask" style="font-size:1.2rem">Now your best guess of the real amount:</label>
+            <span class="val" id="guess-v">₹1.0 Cr</span>
+            <input id="guess" type="range" min="0.1" max="10" step="0.1" value="1">
+            <div><button class="btn gold" type="button" id="guess-go">Lock in my guess</button></div>
+          </div>
+          <div class="reveal" id="anchor-out" hidden></div>
+        </div>
+      </article>
+
+      <article class="exp" id="x-decoy">
+        <div class="exp-meta"><p class="kick">Experiment 02</p><h3>The decoy</h3><p>How an option nobody wants changes what everybody picks.</p></div>
+        <div class="exp-body" aria-live="polite">
+          <p class="ask">You're subscribing to a magazine. Which do you choose?</p>
+          <div class="opts three" id="decoy-opts">
+            <button class="opt" type="button" data-d="web"><b>$59</b><span>Web only</span></button>
+            <button class="opt" type="button" data-d="print"><b>$125</b><span>Print only</span></button>
+            <button class="opt" type="button" data-d="both"><b>$125</b><span>Print and web</span></button>
+          </div>
+          <div class="reveal" id="decoy-out" hidden></div>
+        </div>
+      </article>
+
+      <article class="exp" id="x-question">
+        <div class="exp-meta"><p class="kick">Experiment 03</p><h3>The first question</h3><p>A client brings a problem. Which question do you ask first? This is the whole job.</p></div>
+        <div class="exp-body" aria-live="polite">
+          <p class="ask" id="q-ask"></p>
+          <div class="opts" id="q-opts"></div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><button class="btn" type="button" id="q-next" hidden>Next case</button><span class="score" id="q-score"></span></div>
+        </div>
+      </article>
+    </div>
+  </div></section>
+
+  <section class="s g" aria-labelledby="case-h" data-attn="The case files"><div class="wrap">
+    <div class="s-head">
+      <p class="kick">Case files</p>
+      <h2 id="case-h">Every case, <em>read twice.</em></h2>
+      <p class="lead">Once for the person, once for the numbers. The answer is in the gap between them.</p>
+    </div>
+    <div class="cases">
+      <article class="case">
+        <p class="tag">Radoratory · HealthTech AI · 2020–23</p>
+        <h3>Selling AI to people who didn't ask for it</h3>
+        <div class="dual">
+          <div><span class="h p">The human question</span><p>What does a C-suite buyer worry about that they won't say in the meeting? Found out across 10–15 demos a month and interviews in 3 states.</p></div>
+          <div><span class="h d">The data question</span><p>Does the business survive its own forecast? A 3-year P&amp;L, scenario plans and 10+ competitors benchmarked.</p></div>
+        </div>
+        <p class="out">A ₹1.5 Cr seed deck presented to investors, and 3 of his recommendations adopted.</p>
+      </article>
+      <article class="case">
+        <p class="tag">Retail banking · 10,000 customers</p>
+        <h3>Why loyal customers leave</h3>
+        <div class="dual">
+          <div><span class="h p">The human question</span><p>Why would an older customer with a healthy balance walk away? Loyalty breaks for reasons a spreadsheet doesn't name.</p></div>
+          <div><span class="h d">The data question</span><p>Where exactly does churn concentrate? Chi-square, t-tests, ANOVA and regression: Germany at ≈32%, about double Spain and France.</p></div>
+        </div>
+        <p class="out">A Power BI dashboard and 5 ranked retention moves.</p>
+      </article>
+      <article class="case">
+        <p class="tag">Econometrics · 135 months</p>
+        <h3>The story everyone wanted to believe</h3>
+        <div class="dual">
+          <div><span class="h p">The human question</span><p>Oil drives inflation. It sounds right, so people stop checking. A good analyst notices when a story is too comfortable.</p></div>
+          <div><span class="h d">The data question</span><p>Is the link real? R² of 0.42 and significant, until the Engle-Granger test showed the series were not cointegrated.</p></div>
+        </div>
+        <p class="out">A significant fit that meant nothing, caught before anyone acted on it.</p>
+      </article>
+      <article class="case">
+        <p class="tag">His own Instagram page · ongoing</p>
+        <h3>What makes people stop scrolling</h3>
+        <div class="dual">
+          <div><span class="h p">The human question</span><p>What earns a second of attention from a stranger with a thumb on the screen?</p></div>
+          <div><span class="h d">The data question</span><p>Which post won, and why? Every post is a hypothesis; the numbers decide the next one.</p></div>
+        </div>
+        <p class="out">The same loop he'd run on your campaign: hypothesis, post, numbers, iterate.</p>
+      </article>
+    </div>
+  </div></section>
+
+  <section class="s g" aria-labelledby="attn-h" data-attn="Your attention"><div class="wrap">
+    <div class="s-head">
+      <p class="kick">One last experiment</p>
+      <h2 id="attn-h">This page has been <em>reading you.</em></h2>
+      <p class="lead">Since you arrived, it has timed how long each part of the page held your attention. Here is your data.</p>
+    </div>
+    <div class="attn">
+      <div class="bars" id="attn-bars" aria-live="off"></div>
+      <div style="display:grid;gap:16px">
+        <p class="attn-read" id="attn-read"></p>
+        <p class="privacy">Measured only in your browser, from what was on your screen. Nothing is stored or sent.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="s g" id="close" aria-labelledby="close-h" data-attn="The ask"><div class="wrap close">
+    <p class="kick">Available now · Dubai · student visa</p>
+    <h2 id="close-h">Bring him a messy problem. <em>He'll bring the right question.</em></h2>
+    <span class="mail" id="email">khanali1942@gmail.com</span>
+    <div class="links">
+      <button class="btn gold" id="copy-email" type="button">Copy email</button>
+      <a class="btn" href="https://linkedin.com/in/ali-khan-strategy" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="https://github.com/AliKhan-1301" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div></section>
+</main>
+
+<footer class="g"><div class="wrap"><span>Ali Khan · Business &amp; Data Analyst · MBA, AI &amp; Business Analytics, Middlesex University Dubai</span><span>Decoy data: Ariely, Predictably Irrational (2008). Anchoring: Tversky &amp; Kahneman (1974).</span></div></footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS = 'http://www.w3.org/2000/svg';
+const mk = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+
+// ---- the eye: iris spokes are his numbers (log-scaled so ₹1.5 Cr and 10,000 share a ring)
+const IRIS = [['10,000 customers', 10000], ['150+ leads', 150], ['15 demos / month', 15], ['13 ratios', 13], ['135 months', 135], ['105 weekly returns', 105],
+  ['10+ competitors', 10], ['3 states', 3], ['3 yrs startup', 3], ['75% MBA', 75], ['₹1.5 Cr', 150], ['9 tools', 9]];
+const spokes = $('spokes'), cx = 260, cy = 180;
+for (let k = 0; k < 72; k++) {
+  const [, v] = IRIS[k % IRIS.length], a = k / 72 * Math.PI * 2, len = 22 + Math.log10(v + 1) / 4 * 50, r0 = 46;
+  mk('line', { x1: cx + Math.cos(a) * r0, y1: cy + Math.sin(a) * r0, x2: cx + Math.cos(a) * (r0 + len), y2: cy + Math.sin(a) * (r0 + len),
+    stroke: k % 3 ? 'var(--gold)' : 'var(--teal)', 'stroke-width': k % 3 ? 1.6 : 2.2, opacity: .55 + (k % 4) * .1, 'stroke-linecap': 'round' }, spokes);
+}
+const lashes = $('lashes');
+for (let k = 0; k <= 12; k++) { const t = k / 12, x = 40 + t * 440, y = 180 - Math.sin(t * Math.PI) * 104; mk('line', { class: 'lash', x1: x, y1: y, x2: x + (t - .5) * 26, y2: y - 22 }, lashes); }
+const iris = $('iris'), pupil = $('pupil'), eye = $('eye');
+let tx = 0, ty = 0, ix = 0, iy = 0, raf;
+const follow = () => { ix += (tx - ix) * .12; iy += (ty - iy) * .12; iris.setAttribute('transform', `translate(${ix.toFixed(2)} ${iy.toFixed(2)})`);
+  raf = Math.abs(tx - ix) + Math.abs(ty - iy) > .1 ? requestAnimationFrame(follow) : 0; };
+if (!reduce) addEventListener('pointermove', e => {
+  const b = eye.getBoundingClientRect(), dx = e.clientX - (b.left + b.width / 2), dy = e.clientY - (b.top + b.height / 2), d = Math.hypot(dx, dy) || 1, m = Math.min(1, d / 500);
+  tx = dx / d * 60 * m; ty = dy / d * 34 * m; if (!raf) raf = requestAnimationFrame(follow);
+}, { passive: true });
+// pupils dilate with interest: hover anything you can press
+document.addEventListener('pointerover', e => { if (e.target.closest('.btn, .opt, a')) { pupil.setAttribute('r', 58); $('eye-note').textContent = 'Pupils dilate when something interests you. Yours just did, in a manner of speaking.'; } });
+document.addEventListener('pointerout', e => { if (e.target.closest('.btn, .opt, a')) pupil.setAttribute('r', 40); });
+
+// ---- experiment 01: anchoring
+const anchor = Math.random() < .5 ? 0.4 : 6.0, TRUTH = 1.5;
+$('anchor-v').textContent = `₹${anchor.toFixed(1)} Cr`;
+const gv = () => `₹${(+$('guess').value).toFixed(1)} Cr`;
+$('guess').addEventListener('input', () => $('guess-v').textContent = gv());
+$('anchor-ml').addEventListener('click', e => {
+  const b = e.target.closest('[data-ml]'); if (!b) return;
+  [...$('anchor-ml').children].forEach(x => { x.disabled = true; x.classList.toggle('picked', x === b); });
+  $('anchor-guess').hidden = false; $('guess').focus();
+});
+$('guess-go').onclick = () => {
+  const g = +$('guess').value, pulled = anchor > TRUTH ? g > TRUTH : g < TRUTH;
+  $('guess').disabled = true; $('guess-go').disabled = true;
+  const X = v => `${Math.min(100, v / 10 * 100)}%`;
+  $('anchor-out').hidden = false;
+  $('anchor-out').innerHTML = `
+    <p class="ask" style="font-size:1.35rem">It was <b>₹1.5 Cr</b>. You guessed <b>${gv()}</b>.</p>
+    <div class="scale" aria-hidden="true"><div class="axis"></div>
+      <span class="pin" style="left:${X(anchor)}"><i style="background:var(--muted)"></i>anchor</span>
+      <span class="pin" style="left:${X(g)};top:${Math.abs(g - TRUTH) < .8 || Math.abs(g - anchor) < .8 ? 44 : 18}px"><i style="background:var(--gold)"></i>you</span>
+      <span class="pin" style="left:${X(TRUTH)};top:${Math.abs(g - TRUTH) < .8 ? -4 : 18}px"><i style="background:var(--teal)"></i>truth</span></div>
+    <p>${pulled ? `Your guess leaned toward the ₹${anchor.toFixed(1)} Cr anchor I showed you, which is what anchoring predicts.` : `You resisted the ₹${anchor.toFixed(1)} Cr anchor this time. Most people don't: in Tversky and Kahneman's study, a random number from a wheel shifted estimates by double digits.`} Half of visitors see ₹0.4 Cr, half see ₹6.0 Cr. The number was random, and it still had a pull.</p>
+    <p><b style="color:var(--gold-2)">Why an analyst should care:</b> the first number in a meeting anchors every number after it. Ali chooses which number goes first.</p>
+    <p class="src">Tversky &amp; Kahneman, "Judgment under Uncertainty: Heuristics and Biases", Science, 1974.</p>`;
+};
+
+// ---- experiment 02: decoy (Ariely, 100 MIT students per condition)
+const DECOY = { with: { web: 16, print: 0, both: 84 }, without: { web: 68, both: 32 } };
+$('decoy-opts').addEventListener('click', e => {
+  const b = e.target.closest('[data-d]'); if (!b) return;
+  const pick = b.dataset.d;
+  [...$('decoy-opts').children].forEach(x => { x.disabled = true; x.classList.toggle('picked', x === b); });
+  const row = (lab, v, c, you) => `<div class="row"><span>${lab}${you ? ' <span style="color:var(--gold-2)">· you</span>' : ''}</span><i style="--c:${c}"></i><em>${v}%</em></div>`;
+  $('decoy-out').hidden = false;
+  $('decoy-out').innerHTML = `
+    <p>${pick === 'print' ? 'You picked the option almost nobody picks. Interesting. That option exists for one reason: to make "print and web" look like a bargain.' : pick === 'both' ? 'You picked "print and web", like 84% of students in the original study. The print-only option made it look free.' : 'You went web-only, against the crowd. The $125 print-only option was there to push you toward "print and web".'}</p>
+    <div class="bars" id="decoy-bars">
+      <p class="cap">With the decoy (what you saw)</p>
+      ${row('Web only, $59', DECOY.with.web, 'var(--muted)', pick === 'web')}${row('Print only, $125', DECOY.with.print, 'var(--rose)', pick === 'print')}${row('Print and web, $125', DECOY.with.both, 'var(--gold)', pick === 'both')}
+      <p class="cap">Without the decoy</p>
+      ${row('Web only, $59', DECOY.without.web, 'var(--muted)')}${row('Print and web, $125', DECOY.without.both, 'var(--gold)')}
+    </div>
+    <p>Removing an option nobody chose moved the premium plan from 32% to 84%. <b style="color:var(--gold-2)">Why an analyst should care:</b> when a dashboard says customers "prefer" something, Ali asks what else was on the menu.</p>
+    <p class="src">Dan Ariely, Predictably Irrational (2008): The Economist subscription offer, MIT students.</p>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => $('decoy-bars').querySelectorAll('.row').forEach((r, i) => {
+    const v = +r.querySelector('em').textContent.replace('%', ''); r.querySelector('i').style.setProperty('--w', v + '%'); })));
+});
+
+// ---- experiment 03: the first question
+const CASES = [
+  { ask: 'A client says: <b>"Our app sign-ups fell 20% last month. Fix it."</b> What do you ask first?', opts: [
+    ['Did anything change in how we count sign-ups?', 1, 'First. Tracking tags break, definitions change. Half of all "drops" are a measurement problem, and it takes ten minutes to rule out.'],
+    ['Which channel, segment or device did the drop come from?', 2, 'Second. Once the number is real, find where it lives. A 20% drop is rarely 20% everywhere.'],
+    ['Should we spend more on ads to make it up?', 4, 'Last. Spending before diagnosing pours money into a leak you haven\'t found.'],
+    ['Can we redesign the onboarding?', 3, 'Third, maybe. A solution looking for a problem. It might be right, but you don\'t know yet.']] },
+  { ask: 'A retailer says: <b>"Customers love our new loyalty programme: 60% joined."</b> What do you ask first?', opts: [
+    ['How do we market it even harder?', 4, 'Last. It assumes the 60% means something before anyone has checked.'],
+    ['Did members spend more than they would have anyway?', 1, 'First. Joining isn\'t loving. Did behaviour change compared with similar customers who didn\'t join? That is the question that pays.'],
+    ['Was joining automatic at checkout?', 2, 'Second, and close. If staff signed everyone up by default, 60% measures the checkout script, not affection.'],
+    ['Which reward is the most popular?', 3, 'Third. Useful for design, but it skips whether the programme works at all.']] },
+  { ask: 'A founder says: <b>"Our survey shows 90% of users would pay for the premium tier."</b> What do you ask first?', opts: [
+    ['Who answered the survey, and who didn\'t?', 1, 'First. People who answer surveys are your fans. The 90% may describe the 5% who replied.'],
+    ['What price did we ask about?', 2, 'Second. "Would you pay" without a number is a compliment, not a forecast.'],
+    ['Great, when do we launch?', 4, 'Last. Saying and paying are different behaviours. Ask for a pre-order before believing a survey.'],
+    ['Which features do they want in premium?', 3, 'Third. Good for the roadmap, but it trusts the 90% too early.']] },
+];
+let qi = 0, pts = 0;
+function showCase() {
+  const c = CASES[qi]; $('q-ask').innerHTML = c.ask; $('q-next').hidden = true; $('q-opts').classList.remove('revealed');
+  $('q-opts').innerHTML = c.opts.map(([t, rank, why], i) => `<button class="opt" type="button" data-i="${i}"><span class="rank" style="color:${rank === 1 ? 'var(--teal)' : 'var(--muted)'}">${['', 'ALI ASKS THIS FIRST', 'ASK SECOND', 'ASK THIRD', 'ASK LAST'][rank]}</span><span style="color:var(--ivory);font-size:15.5px">${t}</span><span class="why">${why}</span></button>`).join('');
+  $('q-score').textContent = `Case ${qi + 1} of ${CASES.length}`;
+}
+$('q-opts').addEventListener('click', e => {
+  const b = e.target.closest('[data-i]'); if (!b || b.disabled) return;
+  const c = CASES[qi], rank = c.opts[b.dataset.i][1]; pts += 4 - rank;
+  [...$('q-opts').children].forEach((x, i) => { x.disabled = true; x.classList.toggle('picked', x === b); x.classList.toggle('best', c.opts[i][1] === 1); x.classList.toggle('bad', c.opts[i][1] === 4); });
+  $('q-opts').classList.add('revealed');
+  const done = qi === CASES.length - 1, max = CASES.length * 3;
+  $('q-score').innerHTML = done ? `Your question score: <b>${pts}/${max}</b>. ${pts === max ? 'You think like Ali. He would like to meet you.' : pts >= max - 3 ? 'Sharp. Most people reach for the solution first.' : 'Most people reach for a solution first. That instinct is exactly what a good analyst slows down.'}` : `Case ${qi + 1} of ${CASES.length} · ${rank === 1 ? 'Right first question.' : 'Not the first question Ali would ask.'}`;
+  $('q-next').hidden = done; if (!done) $('q-next').focus({ preventScroll: true });
+});
+$('q-next').onclick = () => { qi++; showCase(); };
+showCase();
+console.assert(CASES.every(c => c.opts.map(o => o[1]).sort().join() === '1,2,3,4'), 'each case ranks 1-4 once');
+
+// ---- the attention reader: seconds each section spent on screen
+const parts = [...document.querySelectorAll('[data-attn]')], secs = new Map(parts.map(p => [p, 0])), seen = new Set();
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)), { threshold: .35 });
+parts.forEach(p => io.observe(p));
+function attn() {
+  const rows = parts.map(p => [p.dataset.attn, secs.get(p)]), max = Math.max(1, ...rows.map(r => r[1])), total = rows.reduce((s, r) => s + r[1], 0);
+  $('attn-bars').innerHTML = `<p class="bars cap" style="margin:0">Seconds on screen, live</p>` + rows.map(([n, s]) => `<div class="row"><span>${n}</span><i style="--w:${(s / max * 100).toFixed(1)}%;--c:${s === max ? 'var(--gold)' : 'var(--muted)'}"></i><em>${Math.round(s)}s</em></div>`).join('');
+  const top = rows.filter(r => r[0] !== 'Your attention').sort((a, b) => b[1] - a[1])[0];
+  $('attn-read').innerHTML = total < 5 ? 'Still gathering data. Scroll around and come back.' :
+    `You spent the most time on <b>${top[0].toLowerCase()}</b>: ${Math.round(top[1])} seconds of ${Math.round(total)}. A marketer would call that your interest. <b>An analyst would ask why.</b>`;
+}
+setInterval(() => { if (document.visibilityState === 'visible') seen.forEach(p => secs.set(p, secs.get(p) + 1)); attn(); }, 1000);
+attn();
+
+// ---- copy email
+$('copy-email').addEventListener('click', e => {
+  const b = e.currentTarget, node = $('email');
+  navigator.clipboard.writeText(node.textContent).then(() => b.textContent = 'Copied', () => {
+    const r = document.createRange(); r.selectNodeContents(node); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = 'Selected';
+  });
+});
+</script>
+</body>
+</html>
