@@ -126,7 +126,7 @@ section.s { padding-block: 110px; border-top: 1px solid var(--line); }
 .s-head h2 em { font-style: italic; color: var(--signal); }
 .s-head p { color: var(--muted); }
 .play { border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: var(--paper-2); }
-.play canvas { width: 100%; height: min(68vh, 620px); display: block; cursor: crosshair; touch-action: none; }
+.play canvas { width: 100%; height: min(68vh, 620px); display: block; cursor: crosshair; touch-action: pan-y; }
 .play .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px; border-top: 1px solid var(--line); background: var(--paper); }
 .play .bar .sp { flex: 1; }
 .spell { display: flex; gap: 8px; }
@@ -151,15 +151,17 @@ footer .wrap { padding-block: 22px 30px; display: flex; flex-wrap: wrap; gap: 6p
 
 @media (max-width: 899px) {
   .nav { display: none; }
-  .story { display: block; position: relative; }
-  .graphic { position: sticky; top: 0; height: 100svh; z-index: 0; }
-  .steps { margin-top: -100svh; }
-  .step { align-items: flex-start; padding-block: 50svh 10svh; }
-  .card { background: color-mix(in srgb, var(--paper) 93%, transparent); border: 1px solid var(--line); border-radius: 18px; padding: 18px; backdrop-filter: blur(6px); max-width: none; width: 100%; }
-  .step.hero { padding-top: 46svh; }
+  /* phones: the chart is a strip pinned at the top; the story reads below it, never over it */
+  .story { display: block; }
+  .graphic { position: sticky; top: env(safe-area-inset-top, 0px); height: 42vh; height: 42svh; z-index: 3; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .step { min-height: 72vh; min-height: 72svh; align-items: flex-start; padding-block: 28px 12svh; }
+  .step.hero { min-height: 0; padding-top: 20px; }
+  .card { max-width: none; }
+  .hero h1 { font-size: 2.8rem; }
   .more { grid-template-columns: 1fr; }
   section.s { padding-block: 72px; }
   .spell input { width: 120px; }
+  .play canvas { height: 56vh; height: 56svh; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
@@ -499,7 +501,7 @@ const adm = EX.map(() => false);
 const params = name => name === 'walks' ? { walks: S.walks } : name === 'decoy' ? { with: S.with } : name === 'curve' ? { z: S.z } : {};
 
 // ---- story engine: on wide screens the canvas is its own column; on phones the chart sits in the top half behind the cards
-const story = new Dots($('cv'), (W, H) => W < 600 || innerWidth < 900 ? { x: 16, y: 70, w: W - 32, h: H * .38 } : { x: 48, y: 90, w: W - 96, h: H - 190 });
+const story = new Dots($('cv'), (W, H) => W < 600 || innerWidth < 900 ? { x: 12, y: 40, w: W - 24, h: H - 58 } :{ x: 48, y: 90, w: W - 96, h: H - 190 });
 const steps = [...document.querySelectorAll('.step')];
 let cur = -1;
 function activate(i) {
