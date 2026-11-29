@@ -13,8 +13,13 @@ The main page tells one story with one canvas of 10,000 dots, one per customer i
 5. **Hypothesis test:** "Am I just another MBA graduate?" Admit evidence and the p-value tail shrinks.
 6. **₹1.5 Cr**, **?** and **ALI:** the dots spell the seed raise, frame a question game, and sit beside the career timeline.
 
-Then **the work, in full**: the three projects behind the story, each with its findings and a link to the full analysis:
+Then **the work, in full**: eight projects, each with its findings and a link to the full analysis:
 
+- [dubai-real-estate](https://github.com/AliKhan-1301/dubai-real-estate): 1.8M Dubai Land Department transactions, with a live dashboard (Python)
+- [enbd-fpa](https://github.com/AliKhan-1301/enbd-fpa): Emirates NBD revenue forecast and 2026 plan vs actual (Python)
+- [olist-customer-segments](https://github.com/AliKhan-1301/olist-customer-segments): RFM and k-means segmentation of 93k e-commerce customers (Python)
+- [sql-retail-analytics](https://github.com/AliKhan-1301/sql-retail-analytics): 11 business queries on 1M+ retail transactions (SQL)
+- [spambase-dashboard](https://github.com/AliKhan-1301/spambase-dashboard): what gives spam away, with a live dashboard
 - [bank-churn-analysis](https://github.com/AliKhan-1301/bank-churn-analysis): what drives 10,000 bank customers to leave (Python, Power BI)
 - [lt-foods-equity-research](https://github.com/AliKhan-1301/lt-foods-equity-research): ratio analysis, peer comparison, beta and CAPM (Excel, Capital IQ)
 - [wti-cpi-econometrics](https://github.com/AliKhan-1301/wti-cpi-econometrics): crude oil and US CPI, a spurious regression caught by cointegration testing (Stata)

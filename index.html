@@ -110,7 +110,7 @@ button, input { font: inherit; color: inherit; }
 .roles span { font: 400 12.5px var(--mono); color: var(--muted); }
 .gh { font: 500 13px var(--mono); color: var(--signal); text-decoration: none; }
 .gh:hover { text-decoration: underline; text-underline-offset: 4px; }
-.work { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.work { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 .proj { border: 1px solid var(--line); border-radius: 18px; padding: 22px; display: grid; gap: 14px; align-content: start; background: var(--paper); transition: transform .18s, border-color .18s; }
 .proj:hover { transform: translateY(-2px); border-color: var(--ink); }
 .proj h3 { font-size: 1.55rem; line-height: 1.1; }
@@ -272,10 +272,54 @@ footer .wrap { padding-block: 22px 30px; display: flex; flex-wrap: wrap; gap: 6p
   <section class="s g" id="work" aria-labelledby="work-h"><div class="wrap">
     <div class="s-head">
       <p class="kick">The work, in full</p>
-      <h2 id="work-h">Three projects. <em>Questions first.</em></h2>
-      <p>Each one starts with the business question, then the numbers that answer it. The full write-ups, code and charts are on GitHub.</p>
+      <h2 id="work-h">Eight projects. <em>Questions first.</em></h2>
+      <p>Each one starts with the business question, then the numbers that answer it. The newest have live dashboards; the full write-ups, code and charts are on GitHub.</p>
     </div>
     <div class="work">
+      <article class="proj">
+        <p class="kick">Real estate · Python, Pandas</p>
+        <h3>Is the Dubai property boom cooling?</h3>
+        <ul>
+          <li><b>1.8 million</b> Dubai Land Department transactions cleaned to 1.01 million market sales (2015 to 2026), checked against DLD's own totals.</li>
+          <li>Sales fell <b>22.6%</b> in the last 12 months, yet the median apartment price per m² still rose 1.6%.</li>
+          <li><b>68%</b> of sales are off-plan, up from 63%.</li>
+          <li>Ready-apartment prices per m² are up <b>66%</b> since 2019; ready villas up 147%.</li>
+        </ul>
+        <div class="row"><a class="gh" href="https://alikhan-1301.github.io/dubai-real-estate/" target="_blank" rel="noopener">Open the dashboard ↗</a><a class="gh" href="https://github.com/AliKhan-1301/dubai-real-estate" target="_blank" rel="noopener">Code ↗</a></div>
+      </article>
+      <article class="proj">
+        <p class="kick">Banking FP&amp;A · Python</p>
+        <h3>What will Emirates NBD earn next year?</h3>
+        <ul>
+          <li>23 quarterly results releases (2021 to 2026) turned into a clean financial dataset.</li>
+          <li>Four forecasting models backtested; Holt-Winters missed by <b>2.9%</b> on average, against 11.1% for a seasonal baseline.</li>
+          <li>Forecast: about <b>AED 56bn</b> of income for 2026 and AED 59bn for 2027 in the base case.</li>
+          <li>2026 plan vs actual: non-funded income beat plan by <b>AED 1.33bn</b>, and higher costs and impairments used it up.</li>
+        </ul>
+        <div class="row"><a class="gh" href="https://alikhan-1301.github.io/enbd-fpa/" target="_blank" rel="noopener">Open the dashboard ↗</a><a class="gh" href="https://github.com/AliKhan-1301/enbd-fpa" target="_blank" rel="noopener">Code ↗</a></div>
+      </article>
+      <article class="proj">
+        <p class="kick">E-commerce · Python, NumPy</p>
+        <h3>Which online shoppers come back, and why?</h3>
+        <ul>
+          <li><b>93,349</b> customers segmented with RFM scoring and k-means clustering written from scratch.</li>
+          <li>Only <b>2.2%</b> buy again; high spenders are 31% of customers and <b>57%</b> of revenue.</li>
+          <li>Late deliveries average <b>2.27</b> stars, against 4.29 on time.</li>
+          <li>A bad first order lowers repeat buying, but not significantly (p ≈ 0.06), so the case for faster delivery rests on reviews.</li>
+        </ul>
+        <div class="row"><a class="gh" href="https://alikhan-1301.github.io/olist-customer-segments/" target="_blank" rel="noopener">Open the dashboard ↗</a><a class="gh" href="https://github.com/AliKhan-1301/olist-customer-segments" target="_blank" rel="noopener">Code ↗</a></div>
+      </article>
+      <article class="proj">
+        <p class="kick">Retail · SQL</p>
+        <h3>Where does an online retailer's revenue come from?</h3>
+        <ul>
+          <li><b>1.07 million</b> invoice lines cleaned into a star schema; 11 queries with CTEs and window functions.</li>
+          <li>The top 20% of customers bring <b>77%</b> of revenue.</li>
+          <li>Returning customers bring <b>91%</b> of each month's revenue in FY2011.</li>
+          <li>Spain cancels <b>13%</b> of what it orders, against 3.8% for the UK.</li>
+        </ul>
+        <a class="gh" href="https://github.com/AliKhan-1301/sql-retail-analytics" target="_blank" rel="noopener">Read the queries ↗</a>
+      </article>
       <article class="proj">
         <p class="kick">Retail banking · Python, Power BI</p>
         <h3>What drives bank customers to leave?</h3>
@@ -287,6 +331,17 @@ footer .wrap { padding-block: 22px 30px; display: flex; flex-wrap: wrap; gap: 6p
           <li>Inactive members leave at <b>26.9%</b>, against 14.3% for active ones.</li>
         </ul>
         <a class="gh" href="https://github.com/AliKhan-1301/bank-churn-analysis" target="_blank" rel="noopener">Read the analysis ↗</a>
+      </article>
+      <article class="proj">
+        <p class="kick">Machine learning · JavaScript</p>
+        <h3>What gives spam away?</h3>
+        <ul>
+          <li>4,601 emails; <b>391</b> duplicates removed before splitting, so no email sits in both training and test sets.</li>
+          <li>A logistic-regression filter gets <b>93.2%</b> of held-out emails right (AUC 0.976).</li>
+          <li>The best single-word rule manages 76.6%.</li>
+          <li>Spam leans on punctuation, money and calls to action.</li>
+        </ul>
+        <div class="row"><a class="gh" href="https://alikhan-1301.github.io/spambase-dashboard/" target="_blank" rel="noopener">Open the dashboard ↗</a><a class="gh" href="https://github.com/AliKhan-1301/spambase-dashboard" target="_blank" rel="noopener">Code ↗</a></div>
       </article>
       <article class="proj">
         <p class="kick">Equity research · Excel, Capital IQ</p>
