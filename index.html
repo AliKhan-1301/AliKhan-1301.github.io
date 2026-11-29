@@ -72,7 +72,9 @@ button, input { font: inherit; color: inherit; }
 .step p { color: var(--muted); }
 .step p b { color: var(--ink); font-weight: 500; }
 .step .src { font: 400 12px var(--mono); color: var(--muted); }
-.hero h1 { font-size: clamp(3rem, 6.4vw, 5.6rem); line-height: .95; letter-spacing: -.03em; }
+.step.hero { padding-block: 76px 32px; }
+.hero .card { gap: 14px; }
+.hero h1 { font-size: clamp(3rem, 6vw, 5.2rem); line-height: .95; letter-spacing: -.03em; }
 .hero h1 em { font-style: italic; color: var(--signal); }
 .hero .lead { font-size: 1.12rem; color: var(--muted); max-width: 40ch; }
 .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
@@ -108,6 +110,21 @@ button, input { font: inherit; color: inherit; }
 
 .roles { display: grid; gap: 2px; font: 500 15px var(--sans); color: var(--ink); border-left: 2px solid var(--signal); padding-left: 12px; }
 .roles span { font: 400 12.5px var(--mono); color: var(--muted); }
+/* landing: quick links for people who came for the work, not the story */
+.quick { display: grid; border-top: 1px solid var(--line); }
+.quick .kick { padding: 12px 0 6px; }
+.quick a { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); text-decoration: none; min-height: 44px; transition: padding .15s; }
+.quick a:hover { padding-left: 6px; }
+.quick a span { font-weight: 500; font-size: 15.5px; }
+.quick a em { font: 400 12px var(--mono); font-style: normal; color: var(--muted); white-space: nowrap; }
+.quick a:hover em, .quick a.all em { color: var(--signal); }
+/* dock: the way around once the landing page is out of view */
+.dock { position: fixed; z-index: 30; left: 50%; bottom: max(14px, env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 140%); display: flex; gap: 2px; padding: 5px; border-radius: 999px; background: var(--ink); box-shadow: 0 8px 28px rgb(0 0 0 / .18); transition: transform .3s cubic-bezier(.2,.7,.2,1); max-width: calc(100vw - 24px); }
+.dock.show { transform: translate(-50%, 0); }
+.dock a { color: var(--paper); text-decoration: none; font: 500 13px var(--mono); padding: 9px 14px; border-radius: 999px; min-height: 40px; display: inline-flex; align-items: center; white-space: nowrap; }
+.dock a:hover { background: color-mix(in srgb, var(--paper) 14%, transparent); }
+.dock a[aria-current] { background: var(--signal); color: #fff; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .gh { font: 500 13px var(--mono); color: var(--signal); text-decoration: none; }
 .gh:hover { text-decoration: underline; text-underline-offset: 4px; }
 .work { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
@@ -143,7 +160,7 @@ section.s { padding-block: 110px; border-top: 1px solid var(--line); }
 .contact h2 em { font-style: italic; color: var(--signal); }
 .mail { font: 500 clamp(1.05rem, 2.6vw, 1.4rem) var(--mono); user-select: all; word-break: break-all; }
 footer { border-top: 1px solid var(--line); color: var(--muted); font: 400 12px var(--mono); }
-footer .wrap { padding-block: 22px 30px; display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; }
+footer .wrap { padding-block: 22px 96px; display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; }
 
 [data-enter] > * { animation: rise .9s cubic-bezier(.2,.7,.2,1) backwards; }
 [data-enter] > :nth-child(2) { animation-delay: .12s; } [data-enter] > :nth-child(3) { animation-delay: .24s; } [data-enter] > :nth-child(4) { animation-delay: .36s; }
@@ -159,6 +176,7 @@ footer .wrap { padding-block: 22px 30px; display: flex; flex-wrap: wrap; gap: 6p
   .card { max-width: none; }
   .hero h1 { font-size: 2.8rem; }
   .more { grid-template-columns: 1fr; }
+  .dock a { padding: 9px 11px; font-size: 12.5px; }
   section.s { padding-block: 72px; }
   .spell input { width: 120px; }
   .play canvas { height: 56vh; height: 56svh; }
@@ -169,9 +187,10 @@ footer .wrap { padding-block: 22px 30px; display: flex; flex-wrap: wrap; gap: 6p
 <body>
 
 <div class="prog" id="prog" aria-hidden="true"></div>
+<nav class="dock" id="dock" aria-label="Quick links"><a href="#work">Work</a><a href="#s1">Story</a><a href="#play">Play</a><a href="#contact">Contact</a><a href="https://alikhan-1301.github.io/Ali-Khan-CV.pdf" target="_blank" rel="noopener">CV ↗</a></nav>
 <header class="top g"><div class="wrap">
   <a class="mark" href="#s0">ALI KHAN <i>/ 10,000</i></a>
-  <nav class="nav" aria-label="Sections"><a href="#s1">Story</a><a href="#work">Work</a><a href="#play">Play</a><a href="#contact">Contact</a><a href="https://alikhan-1301.github.io/Ali-Khan-CV.pdf" target="_blank" rel="noopener">CV ↗</a></nav>
+  <nav class="nav" aria-label="Sections"><a href="#work">Work</a><a href="#s1">Story</a><a href="#play">Play</a><a href="#contact">Contact</a><a href="https://alikhan-1301.github.io/Ali-Khan-CV.pdf" target="_blank" rel="noopener">CV ↗</a></nav>
 </div></header>
 
 <main>
@@ -182,9 +201,18 @@ footer .wrap { padding-block: 22px 30px; display: flex; flex-wrap: wrap; gap: 6p
       <section class="step hero" id="s0" data-layout="cloud" data-label="10,000 dots arranged as a cloud"><div class="card" data-enter>
         <p class="kick">Business &amp; data analyst · Dubai · <b>available now</b></p>
         <h1>10,000 dots. <em>One analyst.</em></h1>
-        <p class="lead">I'm Ali Khan. Every chart on this page is drawn with the same 10,000 dots. Scroll, and watch them answer questions.</p>
+        <p class="lead">I'm Ali Khan. Every chart on this page is drawn with the same 10,000 dots. Scroll, and watch them answer questions, or skip straight to the work.</p>
         <p class="roles">Open to business analyst, BI, marketing-analytics and strategy roles in Dubai<span>SQL · Python · Power BI · Excel · Stata</span></p>
-        <div class="row"><a class="btn solid" href="#s1">Start the story ↓</a><a class="btn" href="https://alikhan-1301.github.io/Ali-Khan-CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a></div>
+        <div class="row"><a class="btn solid" href="#work">See the work ↓</a><a class="btn" href="https://alikhan-1301.github.io/Ali-Khan-CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a><a class="btn" href="#contact">Contact</a></div>
+        <nav class="quick" aria-label="Jump to a project">
+          <p class="kick">Short on time? <b>Open a project</b></p>
+          <a href="https://alikhan-1301.github.io/dubai-real-estate/" target="_blank" rel="noopener"><span>Dubai property market</span><em>1.8M sales · dashboard ↗</em></a>
+          <a href="https://alikhan-1301.github.io/enbd-fpa/" target="_blank" rel="noopener"><span>Emirates NBD forecast</span><em>FP&amp;A · dashboard ↗</em></a>
+          <a href="https://alikhan-1301.github.io/olist-customer-segments/" target="_blank" rel="noopener"><span>Customer segmentation</span><em>93k customers · dashboard ↗</em></a>
+          <a href="https://github.com/AliKhan-1301/sql-retail-analytics" target="_blank" rel="noopener"><span>Retail analytics in SQL</span><em>11 queries · code ↗</em></a>
+          <a class="all" href="#work"><span>All eight projects</span><em>findings on one page ↓</em></a>
+        </nav>
+        <p class="src">Or scroll: the 2-minute story starts below.</p>
       </div></section>
 
       <section class="step" id="s1" data-layout="grid" data-label="10,000 dots in a 100 by 100 grid"><div class="card">
@@ -657,6 +685,16 @@ $('spell').addEventListener('submit', e => { e.preventDefault(); const w = $('wo
 // ---- copy email
 $('copy').addEventListener('click', e => { const b = e.currentTarget, node = $('email');
   navigator.clipboard.writeText(node.textContent).then(() => b.textContent = 'Copied', () => { const r = document.createRange(); r.selectNodeContents(node); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = 'Selected'; }); });
+
+// dock: appears once the landing page scrolls away; marks the section you are in
+const dock = $('dock'), dockLinks = [...dock.querySelectorAll('a[href^="#"]')];
+const zones = [['#s1', $('story')], ['#work', $('work')], ['#play', $('play')], ['#contact', $('contact')]];
+function syncDock() {
+  dock.classList.toggle('show', $('s0').getBoundingClientRect().bottom < innerHeight * .35);
+  const here = zones.filter(([, el]) => el.getBoundingClientRect().top < innerHeight * .5).pop();
+  dockLinks.forEach(a => a.toggleAttribute('aria-current', !!here && a.getAttribute('href') === here[0] && $('s0').getBoundingClientRect().bottom < 0));
+}
+addEventListener('scroll', syncDock, { passive: true }); addEventListener('resize', syncDock); syncDock();
 </script>
 </body>
 </html>
