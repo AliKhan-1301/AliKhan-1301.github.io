@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Eight analytics projects by Ali Khan: Dubai property market, Emirates NBD forecast, customer segmentation, retail SQL, churn, spam classification, equity research and econometrics.">
+<meta name="theme-color" content="#f7f6f2">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121212'/%3E%3Cg fill='%23ff4f00'%3E%3Ccircle cx='20' cy='20' r='4'/%3E%3Ccircle cx='32' cy='20' r='4'/%3E%3Ccircle cx='44' cy='20' r='4'/%3E%3Ccircle cx='20' cy='32' r='4'/%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3C/g%3E%3Cg fill='%23f7f6f2'%3E%3Ccircle cx='44' cy='32' r='4'/%3E%3Ccircle cx='20' cy='44' r='4'/%3E%3Ccircle cx='32' cy='44' r='4'/%3E%3Ccircle cx='44' cy='44' r='4'/%3E%3C/g%3E%3C/svg%3E">
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<meta property="og:title" content="Projects · Ali Khan">
+<meta property="og:description" content="Eight analytics projects by Ali Khan: Dubai property market, Emirates NBD forecast, customer segmentation, retail SQL, churn, spam classification, equity research and econometrics.">
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Projects · Ali Khan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top g"><div class="wrap">
+  <a class="mark" href="../">ALI KHAN <i>/ 10,000</i></a>
+  <nav class="nav" aria-label="Pages"><a href="../experience/">Experience</a><a href="../projects/" aria-current="page">Projects</a><a href="../story/">Story</a><a href="../play/">Play</a><a href="../contact/">Contact</a><a href="https://alikhan-1301.github.io/Ali-Khan-CV.pdf" target="_blank" rel="noopener">CV ↗</a></nav>
+  <details class="menu"><summary>Menu</summary><nav aria-label="Pages"><a href="../experience/">Experience</a><a href="../projects/" aria-current="page">Projects</a><a href="../story/">Story</a><a href="../play/">Play</a><a href="../contact/">Contact</a><a href="https://alikhan-1301.github.io/Ali-Khan-CV.pdf" target="_blank" rel="noopener">CV ↗</a></nav></details>
+</div></header>
+
+<main>
+  <div class="page-head g"><div class="wrap"><div class="s-head">
+    <p class="kick">Projects</p>
+    <h1 class="h-page">Eight projects. <em>Questions first.</em></h1>
+    <p>Each one starts with the business question, then the numbers that answer it. The newest have live dashboards; the full write-ups, code and charts are on GitHub.</p>
+  </div></div></div>
+  <section class="s g first"><div class="wrap">
+    <div class="work">
+      <article class="proj">
+        <p class="kick">Real estate · Python, Pandas</p>
+        <h3>Is the Dubai property boom cooling?</h3>
+        <ul>
+          <li><b>1.8 million</b> Dubai Land Department transactions cleaned to 1.01 million market sales (2015 to 2026), checked against DLD's own totals.</li>
+          <li>Sales fell <b>22.6%</b> in the last 12 months, yet the median apartment price per m² still rose 1.6%.</li>
+          <li><b>68%</b> of sales are off-plan, up from 63%.</li>
+          <li>Ready-apartment prices per m² are up <b>66%</b> since 2019; ready villas up 147%.</li>
+        </ul>
+        <div class="row"><a class="gh" href="https://alikhan-1301.github.io/dubai-real-estate/" target="_blank" rel="noopener">Open the dashboard ↗</a><a class="gh" href="https://github.com/AliKhan-1301/dubai-real-estate" target="_blank" rel="noopener">Code ↗</a></div>
+      </article>
+      <article class="proj">
+        <p class="kick">Banking FP&amp;A · Python</p>
+        <h3>What will Emirates NBD earn next year?</h3>
+        <ul>
+          <li>23 quarterly results releases (2021 to 2026) turned into a clean financial dataset.</li>
+          <li>Four forecasting models backtested; Holt-Winters missed by <b>2.9%</b> on average, against 11.1% for a seasonal baseline.</li>
+          <li>Forecast: about <b>AED 56bn</b> of income for 2026 and AED 59bn for 2027 in the base case.</li>
+          <li>2026 plan vs actual: non-funded income beat plan by <b>AED 1.33bn</b>, and higher costs and impairments used it up.</li>
+        </ul>
+        <div class="row"><a class="gh" href="https://alikhan-1301.github.io/enbd-fpa/" target="_blank" rel="noopener">Open the dashboard ↗</a><a class="gh" href="https://github.com/AliKhan-1301/enbd-fpa" target="_blank" rel="noopener">Code ↗</a></div>
+      </article>
+      <article class="proj">
+        <p class="kick">E-commerce · Python, NumPy</p>
+        <h3>Which online shoppers come back, and why?</h3>
+        <ul>
+          <li><b>93,349</b> customers segmented with RFM scoring and k-means clustering written from scratch.</li>
+          <li>Only <b>2.2%</b> buy again; high spenders are 31% of customers and <b>57%</b> of revenue.</li>
+          <li>Late deliveries average <b>2.27</b> stars, against 4.29 on time.</li>
+          <li>A bad first order lowers repeat buying, but not significantly (p ≈ 0.06), so the case for faster delivery rests on reviews.</li>
+        </ul>
+        <div class="row"><a class="gh" href="https://alikhan-1301.github.io/olist-customer-segments/" target="_blank" rel="noopener">Open the dashboard ↗</a><a class="gh" href="https://github.com/AliKhan-1301/olist-customer-segments" target="_blank" rel="noopener">Code ↗</a></div>
+      </article>
+      <article class="proj">
+        <p class="kick">Retail · SQL</p>
+        <h3>Where does an online retailer's revenue come from?</h3>
+        <ul>
+          <li><b>1.07 million</b> invoice lines cleaned into a star schema; 11 queries with CTEs and window functions.</li>
+          <li>The top 20% of customers bring <b>77%</b> of revenue.</li>
+          <li>Returning customers bring <b>91%</b> of each month's revenue in FY2011.</li>
+          <li>Spain cancels <b>13%</b> of what it orders, against 3.8% for the UK.</li>
+        </ul>
+        <a class="gh" href="https://github.com/AliKhan-1301/sql-retail-analytics" target="_blank" rel="noopener">Read the queries ↗</a>
+      </article>
+      <article class="proj">
+        <p class="kick">Retail banking · Python, Power BI</p>
+        <h3>What drives bank customers to leave?</h3>
+        <ul>
+          <li><b>20.4%</b> of 10,000 customers left, and the exits are concentrated.</li>
+          <li><b>Germany: 32.4%</b>, twice France and Spain, on almost double the average balance.</li>
+          <li>Churn peaks at <b>56%</b> for ages 51 to 60.</li>
+          <li><b>Two products</b> is the stable point (7.6% churn); 86% of the 326 customers with three or four products left.</li>
+          <li>Inactive members leave at <b>26.9%</b>, against 14.3% for active ones.</li>
+        </ul>
+        <a class="gh" href="https://github.com/AliKhan-1301/bank-churn-analysis" target="_blank" rel="noopener">Read the analysis ↗</a>
+      </article>
+      <article class="proj">
+        <p class="kick">Machine learning · JavaScript</p>
+        <h3>What gives spam away?</h3>
+        <ul>
+          <li>4,601 emails; <b>391</b> duplicates removed before splitting, so no email sits in both training and test sets.</li>
+          <li>A logistic-regression filter gets <b>93.2%</b> of held-out emails right (AUC 0.976).</li>
+          <li>The best single-word rule manages 76.6%.</li>
+          <li>Spam leans on punctuation, money and calls to action.</li>
+        </ul>
+        <div class="row"><a class="gh" href="https://alikhan-1301.github.io/spambase-dashboard/" target="_blank" rel="noopener">Open the dashboard ↗</a><a class="gh" href="https://github.com/AliKhan-1301/spambase-dashboard" target="_blank" rel="noopener">Code ↗</a></div>
+      </article>
+      <article class="proj">
+        <p class="kick">Equity research · Excel, Capital IQ</p>
+        <h3>Is LT Foods worth buying?</h3>
+        <ul>
+          <li>EPS rose <b>47.3%</b> on 12.1% revenue growth (FY2022-23 to FY2023-24).</li>
+          <li>Long-term debt fell from <b>₹260.9 Cr to ₹10.5 Cr</b>.</li>
+          <li>Return on equity <b>17.7%</b>, against 15.0% at peer KRBL.</li>
+          <li>Beta and a CAPM return from 105 weekly returns, then stress tests on export bans, FX and rates.</li>
+          <li>Recommendation: <b>BUY</b>.</li>
+        </ul>
+        <a class="gh" href="https://github.com/AliKhan-1301/lt-foods-equity-research" target="_blank" rel="noopener">Read the report ↗</a>
+      </article>
+      <article class="proj">
+        <p class="kick">Econometrics · Stata</p>
+        <h3>Does crude oil drive US consumer prices?</h3>
+        <ul>
+          <li>135 months of WTI crude and US CPI, Jan 2015 to Apr 2026.</li>
+          <li>They look related: correlation <b>0.65</b>, and the regression is highly significant.</li>
+          <li>Unit-root tests show both series are non-stationary.</li>
+          <li>Engle-Granger finds <b>no cointegration</b>, so the fit is most likely spurious.</li>
+        </ul>
+        <a class="gh" href="https://github.com/AliKhan-1301/wti-cpi-econometrics" target="_blank" rel="noopener">Read the study ↗</a>
+      </article>
+    </div>
+  </div></section>
+</main>
+
+<footer class="g"><div class="wrap"><span>Ali Khan · Business &amp; Data Analyst · MBA, AI &amp; Business Analytics, Middlesex University Dubai</span><span>Churn rates approximate. Decoy data: Ariely (2008). Random walks generated live.</span></div></footer>
+</body>
+</html>

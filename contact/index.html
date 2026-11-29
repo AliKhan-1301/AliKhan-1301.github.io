@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Contact Ali Khan, business and data analyst in Dubai: email, LinkedIn and GitHub.">
+<meta name="theme-color" content="#f7f6f2">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121212'/%3E%3Cg fill='%23ff4f00'%3E%3Ccircle cx='20' cy='20' r='4'/%3E%3Ccircle cx='32' cy='20' r='4'/%3E%3Ccircle cx='44' cy='20' r='4'/%3E%3Ccircle cx='20' cy='32' r='4'/%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3C/g%3E%3Cg fill='%23f7f6f2'%3E%3Ccircle cx='44' cy='32' r='4'/%3E%3Ccircle cx='20' cy='44' r='4'/%3E%3Ccircle cx='32' cy='44' r='4'/%3E%3Ccircle cx='44' cy='44' r='4'/%3E%3C/g%3E%3C/svg%3E">
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<meta property="og:title" content="Contact · Ali Khan">
+<meta property="og:description" content="Contact Ali Khan, business and data analyst in Dubai: email, LinkedIn and GitHub.">
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Contact · Ali Khan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top g"><div class="wrap">
+  <a class="mark" href="../">ALI KHAN <i>/ 10,000</i></a>
+  <nav class="nav" aria-label="Pages"><a href="../experience/">Experience</a><a href="../projects/">Projects</a><a href="../story/">Story</a><a href="../play/">Play</a><a href="../contact/" aria-current="page">Contact</a><a href="https://alikhan-1301.github.io/Ali-Khan-CV.pdf" target="_blank" rel="noopener">CV ↗</a></nav>
+  <details class="menu"><summary>Menu</summary><nav aria-label="Pages"><a href="../experience/">Experience</a><a href="../projects/">Projects</a><a href="../story/">Story</a><a href="../play/">Play</a><a href="../contact/" aria-current="page">Contact</a><a href="https://alikhan-1301.github.io/Ali-Khan-CV.pdf" target="_blank" rel="noopener">CV ↗</a></nav></details>
+</div></header>
+
+<main>
+  <section class="s g first" id="contact" aria-labelledby="contact-h" style="padding-top:72px"><div class="wrap contact">
+    <p class="kick">Available now · Dubai · student visa</p>
+    <h2 id="contact-h">Let's find <em>the right question.</em></h2>
+    <span class="mail" id="email">khanali1942@gmail.com</span>
+    <div class="row"><button class="btn sig-b" id="copy" type="button">Copy email</button><a class="btn" href="https://linkedin.com/in/ali-khan-strategy" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="https://github.com/AliKhan-1301" target="_blank" rel="noopener">GitHub ↗</a><a class="btn" href="https://alikhan-1301.github.io/Ali-Khan-CV.pdf" target="_blank" rel="noopener">CV (PDF) ↗</a></div>
+  </div></section>
+</main>
+
+<footer class="g"><div class="wrap"><span>Ali Khan · Business &amp; Data Analyst · MBA, AI &amp; Business Analytics, Middlesex University Dubai</span><span>Churn rates approximate. Decoy data: Ariely (2008). Random walks generated live.</span></div></footer>
+<script>
+const $ = id => document.getElementById(id);
+// ---- copy email
+$('copy').addEventListener('click', e => { const b = e.currentTarget, node = $('email');
+  navigator.clipboard.writeText(node.textContent).then(() => b.textContent = 'Copied', () => { const r = document.createRange(); r.selectNodeContents(node); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = 'Selected'; }); });
+
+</script>
+</body>
+</html>

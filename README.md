@@ -4,7 +4,18 @@ Portfolio of **Ali Khan**, business and data analyst in Dubai. Live at **[alikha
 
 > 10,000 dots. One analyst.
 
-The main page tells one story with one canvas of 10,000 dots, one per customer in his churn model. As you scroll, the same dots rearrange into every chart:
+The site is split into short pages, so visitors go straight to what they came for:
+
+| Page | What is on it |
+|---|---|
+| [Home](https://alikhan-1301.github.io/) | Who he is, direct links to the newest projects, and a card for every page |
+| [Projects](https://alikhan-1301.github.io/projects/) | Eight projects, each with its findings, code and live dashboards |
+| [Experience](https://alikhan-1301.github.io/experience/) | Roles, education, skills, certifications and awards |
+| [Story](https://alikhan-1301.github.io/story/) | The 10,000-dot story (below) |
+| [Play](https://alikhan-1301.github.io/play/) | Free play with the dots, and the CV built three more ways |
+| [Contact](https://alikhan-1301.github.io/contact/) | Email, LinkedIn, GitHub and the CV |
+
+The story page uses one canvas of 10,000 dots, one per customer in his churn model. As you scroll, the same dots rearrange into every chart:
 
 1. **The dataset:** a 100 × 100 grid.
 2. **Churn:** Germany ≈32%, Spain ≈17%, France ≈16%, with churned customers in orange.
@@ -13,7 +24,7 @@ The main page tells one story with one canvas of 10,000 dots, one per customer i
 5. **Hypothesis test:** "Am I just another MBA graduate?" Admit evidence and the p-value tail shrinks.
 6. **₹1.5 Cr**, **?** and **ALI:** the dots spell the seed raise, frame a question game, and sit beside the career timeline.
 
-Then **the work, in full**: eight projects, each with its findings and a link to the full analysis:
+The **Projects** page has eight projects, each with its findings and a link to the full analysis:
 
 - [dubai-real-estate](https://github.com/AliKhan-1301/dubai-real-estate): 1.8M Dubai Land Department transactions, with a live dashboard (Python)
 - [enbd-fpa](https://github.com/AliKhan-1301/enbd-fpa): Emirates NBD revenue forecast and 2026 plan vs actual (Python)
@@ -24,7 +35,7 @@ Then **the work, in full**: eight projects, each with its findings and a link to
 - [lt-foods-equity-research](https://github.com/AliKhan-1301/lt-foods-equity-research): ratio analysis, peer comparison, beta and CAPM (Excel, Capital IQ)
 - [wti-cpi-econometrics](https://github.com/AliKhan-1301/wti-cpi-econometrics): crude oil and US CPI, a spurious regression caught by cointegration testing (Stata)
 
-And **free play**: drag through the dots, switch charts, or type a word and watch 10,000 dots spell it.
+On the **Play** page you can drag through the dots, switch charts, or type a word and watch 10,000 dots spell it.
 
 ## More builds
 
@@ -34,7 +45,7 @@ And **free play**: drag through the dots, switch charts, or type a word and watc
 
 ## Tech
 
-Static HTML, CSS and plain JavaScript, with no build step and no tracking. The dots are drawn on a 2D canvas (about 4 ms a frame for 10,000 dots) and rest when nothing moves. Every page respects `prefers-reduced-motion`, supports light and dark themes, and works from phones to wide desktops. Only ali.db loads a library, pinned by hash.
+Static HTML, CSS and plain JavaScript, with no build step and no tracking. Shared styles are in  and the dot engine in . Old one-page links such as  forward to the matching page. The dots are drawn on a 2D canvas (about 4 ms a frame for 10,000 dots) and rest when nothing moves. Every page respects `prefers-reduced-motion`, supports light and dark themes, and works from phones to wide desktops. Only ali.db loads a library, pinned by hash.
 
 ## Contact
 

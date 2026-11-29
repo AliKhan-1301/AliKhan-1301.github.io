@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Play with 10,000 dots: scatter them, switch charts or make them spell a word.">
+<meta name="theme-color" content="#f7f6f2">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121212'/%3E%3Cg fill='%23ff4f00'%3E%3Ccircle cx='20' cy='20' r='4'/%3E%3Ccircle cx='32' cy='20' r='4'/%3E%3Ccircle cx='44' cy='20' r='4'/%3E%3Ccircle cx='20' cy='32' r='4'/%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3C/g%3E%3Cg fill='%23f7f6f2'%3E%3Ccircle cx='44' cy='32' r='4'/%3E%3Ccircle cx='20' cy='44' r='4'/%3E%3Ccircle cx='32' cy='44' r='4'/%3E%3Ccircle cx='44' cy='44' r='4'/%3E%3C/g%3E%3C/svg%3E">
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<meta property="og:title" content="Play · Ali Khan">
+<meta property="og:description" content="Play with 10,000 dots: scatter them, switch charts or make them spell a word.">
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Play · Ali Khan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top g"><div class="wrap">
+  <a class="mark" href="../">ALI KHAN <i>/ 10,000</i></a>
+  <nav class="nav" aria-label="Pages"><a href="../experience/">Experience</a><a href="../projects/">Projects</a><a href="../story/">Story</a><a href="../play/" aria-current="page">Play</a><a href="../contact/">Contact</a><a href="https://alikhan-1301.github.io/Ali-Khan-CV.pdf" target="_blank" rel="noopener">CV ↗</a></nav>
+  <details class="menu"><summary>Menu</summary><nav aria-label="Pages"><a href="../experience/">Experience</a><a href="../projects/">Projects</a><a href="../story/">Story</a><a href="../play/" aria-current="page">Play</a><a href="../contact/">Contact</a><a href="https://alikhan-1301.github.io/Ali-Khan-CV.pdf" target="_blank" rel="noopener">CV ↗</a></nav></details>
+</div></header>
+
+<main>
+  <div class="page-head g"><div class="wrap"><div class="s-head">
+    <p class="kick">Free play</p>
+    <h1 class="h-page">Your turn with <em>the 10,000.</em></h1>
+    <p>Drag through the dots to scatter them. Switch charts, or type a word and watch them spell it.</p>
+  </div></div></div>
+  <section class="s g first"><div class="wrap">
+    <div class="play">
+      <canvas id="pc" role="img" aria-label="Interactive canvas of 10,000 dots"></canvas>
+      <div class="bar">
+        <div class="row" role="group" aria-label="Arrange the dots" id="pl">
+          <button class="btn sm on" data-p="cloud" type="button">Cloud</button><button class="btn sm" data-p="grid" type="button">Grid</button><button class="btn sm" data-p="waffle" type="button">Churn</button><button class="btn sm" data-p="walks" type="button">Random walks</button><button class="btn sm" data-p="curve" type="button">Bell curve</button>
+        </div>
+        <span class="sp"></span>
+        <form class="spell" id="spell"><label class="kick" for="word" style="align-self:center">Spell</label><input id="word" maxlength="10" value="HELLO" autocomplete="off" spellcheck="false"><button class="btn sm sig-b" type="submit">Go</button></form>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="s g" id="more" aria-labelledby="more-h"><div class="wrap">
+    <div class="s-head"><p class="kick">More of me</p><h2 id="more-h">The same CV, <em>built three more ways.</em></h2></div>
+    <div class="more">
+      <a href="../v1/"><p class="kick">Psychology × data</p><h3>The Right Question</h3><p>Three live behavioural experiments, run on you, and your own attention measured back.</p><span class="go">Open →</span></a>
+      <a href="../db/"><p class="kick">Real SQL engine</p><h3>ali.db</h3><p>The CV as nine tables. Click plain-English questions, or write your own SQL.</p><span class="go">Open →</span></a>
+      <a href="../terminal/"><p class="kick">Market terminal</p><h3>AKHN</h3><p>A career chart, a news wire and an order ticket to hire me.</p><span class="go">Open →</span></a>
+    </div>
+  </div></section>
+</main>
+
+<footer class="g"><div class="wrap"><span>Ali Khan · Business &amp; Data Analyst · MBA, AI &amp; Business Analytics, Middlesex University Dubai</span><span>Churn rates approximate. Decoy data: Ariely (2008). Random walks generated live.</span></div></footer>
+<script src="../assets/dots.js"></script>
+<script>
+// ---- free play: runs only while on screen
+const play = new Dots($('pc'), (W, H) => ({ x: 24, y: 30, w: W - 48, h: H - 60 }));
+play.live = false;
+new IntersectionObserver(([e]) => { play.live = e.isIntersecting; if (play.live) { if (!play.layout) play.set('cloud'); play.kick(); } }).observe($('pc'));
+$('pl').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return;
+  $('pl').querySelectorAll('[data-p]').forEach(x => x.classList.toggle('on', x === b)); play.set(b.dataset.p, params(b.dataset.p)); });
+$('spell').addEventListener('submit', e => { e.preventDefault(); const w = $('word').value.trim().toUpperCase().slice(0, 10) || 'HELLO';
+  $('pl').querySelectorAll('[data-p]').forEach(x => x.classList.remove('on')); play.set('text', { text: w }); });
+
+</script>
+</body>
+</html>
