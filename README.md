@@ -45,7 +45,7 @@ On the **Play** page you can drag through the dots, switch charts, or type a wor
 
 ## Tech
 
-Static HTML, CSS and plain JavaScript, with no build step and no tracking. Shared styles are in  and the dot engine in . Old one-page links such as  forward to the matching page. The dots are drawn on a 2D canvas (about 4 ms a frame for 10,000 dots) and rest when nothing moves. Every page respects `prefers-reduced-motion`, supports light and dark themes, and works from phones to wide desktops. Only ali.db loads a library, pinned by hash.
+Static HTML, CSS and plain JavaScript, with no build step and no tracking. Shared styles are in `assets/site.css` and the dot engine in `assets/dots.js`. Old one-page links such as `/#work` forward to the matching page. The dots are drawn on a 2D canvas (about 4 ms a frame for 10,000 dots) and rest when nothing moves. Every page respects `prefers-reduced-motion`, supports light and dark themes, and works from phones to wide desktops. Only ali.db loads a library, pinned by hash.
 
 ## Contact
 
