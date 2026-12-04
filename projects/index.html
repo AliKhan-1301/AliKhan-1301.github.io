@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Eight analytics projects by Ali Khan: Dubai property market, Emirates NBD forecast, customer segmentation, retail SQL, churn, spam classification, equity research and econometrics.">
+<meta name="description" content="Ten analytics projects by Ali Khan: Dubai property market, Emirates NBD forecast, a consulting case, food delivery, customer segmentation, retail SQL, churn, equity research, econometrics and spam classification.">
 <meta name="theme-color" content="#f7f6f2">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121212'/%3E%3Cg fill='%23ff4f00'%3E%3Ccircle cx='20' cy='20' r='4'/%3E%3Ccircle cx='32' cy='20' r='4'/%3E%3Ccircle cx='44' cy='20' r='4'/%3E%3Ccircle cx='20' cy='32' r='4'/%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3C/g%3E%3Cg fill='%23f7f6f2'%3E%3Ccircle cx='44' cy='32' r='4'/%3E%3Ccircle cx='20' cy='44' r='4'/%3E%3Ccircle cx='32' cy='44' r='4'/%3E%3Ccircle cx='44' cy='44' r='4'/%3E%3C/g%3E%3C/svg%3E">
 <style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
 <meta property="og:title" content="Projects · Ali Khan">
-<meta property="og:description" content="Eight analytics projects by Ali Khan: Dubai property market, Emirates NBD forecast, customer segmentation, retail SQL, churn, spam classification, equity research and econometrics.">
+<meta property="og:description" content="Ten analytics projects by Ali Khan: Dubai property market, Emirates NBD forecast, a consulting case, food delivery, customer segmentation, retail SQL, churn, equity research, econometrics and spam classification.">
 <style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
 <title>Projects · Ali Khan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,7 +27,7 @@
 <main>
   <div class="page-head g"><div class="wrap"><div class="s-head">
     <p class="kick">Projects</p>
-    <h1 class="h-page">Eight projects. <em>Questions first.</em></h1>
+    <h1 class="h-page">Ten projects. <em>Questions first.</em></h1>
     <p>Each one starts with the business question, then the numbers that answer it. The newest have live dashboards; the full write-ups, code and charts are on GitHub.</p>
   </div></div></div>
   <section class="s g first"><div class="wrap">
@@ -53,6 +53,28 @@
           <li>2026 plan vs actual: non-funded income beat plan by <b>AED 1.33bn</b>, and higher costs and impairments used it up.</li>
         </ul>
         <div class="row"><a class="gh" href="https://alikhan-1301.github.io/enbd-fpa/" target="_blank" rel="noopener">Open the dashboard ↗</a><a class="gh" href="https://github.com/AliKhan-1301/enbd-fpa" target="_blank" rel="noopener">Code ↗</a></div>
+      </article>
+      <article class="proj">
+        <p class="kick">Consulting case · team of four · PowerPoint, Excel, JavaScript</p>
+        <h3>How should a group get IPO-ready without losing its leaders?</h3>
+        <ul>
+          <li>Team Wakanda's entry to the <b>MDX Human Capital Consulting Challenge 2026</b>: an operating model, executive reward and leadership transition.</li>
+          <li>A <b>14-slide</b> Board deck, backed by a workbook where every figure traces to a formula.</li>
+          <li>A <b>$2.14m</b> retention bridge inside a $2.57m reward pool cap, with a 60/40 long-term incentive split.</li>
+          <li>Turned into an interactive Board briefing; a script reconciles all <b>36</b> deck figures with the workbook.</li>
+        </ul>
+        <div class="row"><a class="gh" href="https://alikhan-1301.github.io/wakanda-command-centre/" target="_blank" rel="noopener">Open the briefing ↗</a><a class="gh" href="https://github.com/AliKhan-1301/wakanda-command-centre" target="_blank" rel="noopener">Code ↗</a></div>
+      </article>
+      <article class="proj">
+        <p class="kick">Food delivery · Python, statsmodels</p>
+        <h3>Where does food delivery lose customers and margin?</h3>
+        <ul>
+          <li><b>8,000</b> orders across 12 cities, 7 cuisines and 3 channels; four hypotheses tested.</li>
+          <li><b>85%</b> of churn-risk orders sit in the 28% of deliveries that take over 45 minutes or travel over 7 km.</li>
+          <li>Each extra minute raises churn odds by <b>9%</b>; city, cuisine and discounts explain under 1%.</li>
+          <li>Restaurants keep <b>45%</b> of a dine-in basket, 35% on pickup and 28% through the delivery app.</li>
+        </ul>
+        <div class="row"><a class="gh" href="https://alikhan-1301.github.io/global-food-delivery-analysis/dashboards/" target="_blank" rel="noopener">Open the dashboard ↗</a><a class="gh" href="https://github.com/AliKhan-1301/global-food-delivery-analysis" target="_blank" rel="noopener">Code ↗</a></div>
       </article>
       <article class="proj">
         <p class="kick">E-commerce · Python, NumPy</p>
@@ -89,17 +111,6 @@
         <a class="gh" href="https://github.com/AliKhan-1301/bank-churn-analysis" target="_blank" rel="noopener">Read the analysis ↗</a>
       </article>
       <article class="proj">
-        <p class="kick">Machine learning · JavaScript</p>
-        <h3>What gives spam away?</h3>
-        <ul>
-          <li>4,601 emails; <b>391</b> duplicates removed before splitting, so no email sits in both training and test sets.</li>
-          <li>A logistic-regression filter gets <b>93.2%</b> of held-out emails right (AUC 0.976).</li>
-          <li>The best single-word rule manages 76.6%.</li>
-          <li>Spam leans on punctuation, money and calls to action.</li>
-        </ul>
-        <div class="row"><a class="gh" href="https://alikhan-1301.github.io/spambase-dashboard/" target="_blank" rel="noopener">Open the dashboard ↗</a><a class="gh" href="https://github.com/AliKhan-1301/spambase-dashboard" target="_blank" rel="noopener">Code ↗</a></div>
-      </article>
-      <article class="proj">
         <p class="kick">Equity research · Excel, Capital IQ</p>
         <h3>Is LT Foods worth buying?</h3>
         <ul>
@@ -121,6 +132,17 @@
           <li>Engle-Granger finds <b>no cointegration</b>, so the fit is most likely spurious.</li>
         </ul>
         <a class="gh" href="https://github.com/AliKhan-1301/wti-cpi-econometrics" target="_blank" rel="noopener">Read the study ↗</a>
+      </article>
+      <article class="proj">
+        <p class="kick">Machine learning · JavaScript</p>
+        <h3>What gives spam away?</h3>
+        <ul>
+          <li>4,601 emails; <b>391</b> duplicates removed before splitting, so no email sits in both training and test sets.</li>
+          <li>A logistic-regression filter gets <b>93.2%</b> of held-out emails right (AUC 0.976).</li>
+          <li>The best single-word rule manages 76.6%.</li>
+          <li>Spam leans on punctuation, money and calls to action.</li>
+        </ul>
+        <div class="row"><a class="gh" href="https://alikhan-1301.github.io/spambase-dashboard/" target="_blank" rel="noopener">Open the dashboard ↗</a><a class="gh" href="https://github.com/AliKhan-1301/spambase-dashboard" target="_blank" rel="noopener">Code ↗</a></div>
       </article>
     </div>
   </div></section>
