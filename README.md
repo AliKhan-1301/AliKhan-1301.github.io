@@ -9,6 +9,7 @@ The site is split into short pages, so visitors go straight to what they came fo
 | Page | What is on it |
 |---|---|
 | [Home](https://alikhan-1301.github.io/) | Who he is, direct links to the newest projects, and a card for every page |
+| [A world built by Ali](https://alikhan-1301.github.io/world/) | The portfolio as a 3D city. Every district opens a real project |
 | [Projects](https://alikhan-1301.github.io/projects/) | Ten projects, each with its findings, code and live dashboards |
 | [Experience](https://alikhan-1301.github.io/experience/) | Roles, education, skills, certifications and awards |
 | [Story](https://alikhan-1301.github.io/story/) | The 10,000-dot story (below) |
