@@ -11,7 +11,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Nanum+Pen+Script&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/utils/BufferGeometryUtils.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/geometries/RoundedBoxGeometry.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js">
+<link rel="modulepreload" href="scene.js">
+<link rel="modulepreload" href="data.js">
+<link rel="modulepreload" href="sound.js">
+<link rel="modulepreload" href="problems.js">
+<script>
+// show the page and its choices at once, and remember a click made before the city is ready
+if (window.WebGL2RenderingContext && location.hash !== '#dossier') document.documentElement.className = 'city ready';
+addEventListener('click', e => { const b = e.target.closest('#modes button, [data-open], .tools button'); if (b && !window.cityReady) window.early = b; }, true);
+</script>
 </head>
 <body>
 <a class="skip" href="#dossier">Skip the city and read the dossier</a>
@@ -47,7 +61,6 @@
 
   <aside id="panel" aria-live="polite" tabindex="-1" hidden></aside>
   <div id="caption" role="status" hidden></div>
-  <button id="skipIntro">Skip intro</button>
 </section>
 
 <main id="dossier">
@@ -88,6 +101,6 @@
     <div class="row"><p class="when">Tools</p><div><p>Python (pandas, NumPy), SQL, Power BI, Excel, Tableau, Stata, Dataiku, Git and GitHub Actions.</p><p>Certified: Dataiku Core Designer, Advanced Designer and ML Practitioner. McKinsey.org Forward. Deloitte and Tata data simulations on Forage.</p></div></div>
   </div>
 </main>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js" onerror="document.documentElement.className=''"></script>
 </body>
 </html>

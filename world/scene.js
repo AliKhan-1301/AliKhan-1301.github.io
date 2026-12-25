@@ -15,7 +15,7 @@ export const BUILT = .72; // how far the tower is when nobody is dragging it
 export function createWorld(canvas, {still=false, small=false}={}) {
   const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true, powerPreference:'high-performance'});
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.toneMapping = THREE.NeutralToneMapping; renderer.debug.checkShaderErrors = false; // asking for errors makes the page wait for every shader
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(28,1,2,900);
   {const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;pm.dispose();} // something for brass, steel and glass to reflect
 
@@ -103,7 +103,7 @@ ${panes?PANES:''}}`)
   for(let i=0;i<30;i++) table.box('graphite',-49+i*2,.17,58-(-49+i*2+20)*.03,.12,.03,i%5?.7:1.5,.03,false);
   const pen = V(74,.75,14), tip = V(80,.75,50); table.rod('red',pen,tip,.75).rod('wood',tip,V(80.5,.55,53),.42).rod('graphite',V(80.5,.55,53),V(80.65,.5,53.9),.16);
   table.done();
-  const pc = document.createElement('canvas'); pc.width = small?2048:4096; pc.height = pc.width*92/132;
+  const pc = document.createElement('canvas'); pc.width = small?2048:3072; pc.height = pc.width*92/132;
   const paperTex = new THREE.CanvasTexture(pc); paperTex.colorSpace = THREE.SRGBColorSpace; paperTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
   const sheet = new THREE.Mesh(new THREE.PlaneGeometry(132,92),std('#ffffff',{map:paperTex,roughness:.95})); sheet.rotation.x=-Math.PI/2; sheet.position.y=.02; sheet.receiveShadow=true; scene.add(sheet);
   const under = mesh(new THREE.BoxGeometry(132.4,.2,92.4),M.paper,scene,0,-.12,0);
@@ -129,7 +129,7 @@ ${panes?PANES:''}}`)
     SALES.forEach((_,i)=>c.fillText("'"+(15+i),X(-43.2+i*2.35),Z(-18.6))); c.textAlign='left';
     paperTex.needsUpdate=true;
   }
-  drawPaper(); document.fonts?.load && Promise.all(['40px "Nanum Pen Script"','40px "DM Mono"','40px Newsreader'].map(f=>document.fonts.load(f))).then(drawPaper).catch(()=>{});
+  const inked = Promise.race([new Promise(r=>setTimeout(r,900)), Promise.all(['40px "Nanum Pen Script"','40px "DM Mono"','40px Newsreader'].map(f=>document.fonts.load(f)))]).catch(()=>{}).then(drawPaper);
 
   // ---------- financial district: the skyline is the data
   let b = start('finance'); b.box('plinth',0,0,-1,33,.3,6);
@@ -383,7 +383,7 @@ ${panes?PANES:''}}`)
   let onFrame=()=>{};
   function frame(now){
     requestAnimationFrame(frame); if(document.hidden||!W)return; const dt=clamp((now-clockTick.last)/1000,0,.05); /* a slow start can hand the first frame an older timestamp */ clockTick.last=now; clockTick.ms=mix(clockTick.ms,dt*1000,.05);
-    if(intro){ const t=(now-intro)/1000; rise(t); const k=inOut((t-1.7)/2.9),a=top(),h=home(); camera.position.lerpVectors(a.p,h.p,k); ctl.target.lerpVectors(a.t,h.t,k); camera.lookAt(ctl.target); if(t>5.1)endIntro(); }
+    if(intro){ const t=Math.max(0,now-intro)/480; rise(t); const k=inOut((t-1.7)/2.9),a=top(),h=home(); camera.position.lerpVectors(a.p,h.p,k); ctl.target.lerpVectors(a.t,h.t,k); camera.lookAt(ctl.target); if(t>5.1)endIntro(); }
     else { step(now); if(!fly)ctl.update(); }
     if(Math.abs(shift[0]-shiftTo[0])+Math.abs(shift[1]-shiftTo[1])>.4){const q=still?1:.09;shift[0]=mix(shift[0],shiftTo[0],q);shift[1]=mix(shift[1],shiftTo[1],q);lens();}
     const run=S.paused||still?0:dt; clockTick.t+=run; const t=clockTick.t;
@@ -428,7 +428,9 @@ ${panes?PANES:''}}`)
   const pins=DISTRICTS.map(d=>({id:d.id,v:V(d.at[0],{finance:15.5,property:13.5,grid:10,factory:8,market:5.2,startup:5,observatory:9.5,university:9,track:3,studio:5.6,plaza:10.4}[d.id],d.at[1])}));
   const hits=DISTRICTS.map(d=>{const[w,h,l]={finance:[34,13,20],property:[31,12,20],grid:[22,9,34],factory:[19,7,15],market:[19,4,19],startup:[13,4,10],observatory:[14,8,12],university:[18,7,10],track:[24,2,13],studio:[6.4,4.6,8.6],plaza:[11,9,11]}[d.id],m=new THREE.Mesh(new THREE.BoxGeometry(w,h,l));m.position.set(d.at[0],h/2,d.at[1]+(d.id==='finance'||d.id==='property'?4:0));m.updateMatrixWorld();m.userData.id=d.id;return m;});
   const ray=new THREE.Raycaster(), ndc=new THREE.Vector2();
-  resize(); new ResizeObserver(resize).observe(canvas); if(still){go(home(),0);ctl.enabled=true;} requestAnimationFrame(frame);
+  resize(); new ResizeObserver(resize).observe(canvas); if(still){go(home(),0);ctl.enabled=true;}
+  // shaders are prepared in the background, so the page stays responsive until the first frame
+  Promise.all([inked,Promise.race([renderer.compileAsync(scene,camera),new Promise(r=>setTimeout(r,4000))])]).catch(()=>{}).then(()=>{ if(intro)intro=performance.now(); clockTick.last=performance.now(); performance.mark('city'); requestAnimationFrame(frame); });
 
   return { S,setHour,setFloors,setPower,setForecast,skip:endIntro,
     set onIntro(f){onIntro=f}, set onFrame(f){onFrame=f},

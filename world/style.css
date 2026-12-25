@@ -79,7 +79,6 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 #caption p{font:400 clamp(24px,2.5vw,36px)/1.08 var(--serif);letter-spacing:-.02em;text-wrap:balance}
 #caption div{display:flex;gap:18px;margin-top:10px}#caption button{min-height:44px;font-weight:600;font-size:15px}#caption button:hover{color:var(--redink)}
 #caption i{position:absolute;left:0;top:0;height:3px;background:var(--red);animation:fill var(--ms) linear forwards}@keyframes fill{from{width:0}to{width:100%}}
-#skipIntro{position:absolute;right:24px;bottom:20px;min-height:44px;padding:0 16px;background:var(--paper);font-size:15px;z-index:3}.ready #skipIntro{display:none}
 #stats{margin-top:12px;font:15px/1.5 var(--mono);color:#f3eee2;background:#24262299;padding:10px 14px}
 /* never fully opaque: Chromium can blank the wrong part of a canvas under an opaque box */
 #panel,#caption{opacity:.999}

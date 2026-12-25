@@ -33,13 +33,14 @@ document.addEventListener('click', e => { const b = e.target.closest('.copy'); i
   navigator.clipboard?.writeText(t).then(() => { const label = b.textContent; if (label.endsWith('copied')) return; b.textContent = label === t ? 'Email copied' : 'Notes copied'; setTimeout(() => b.textContent = label, 1600); }).catch(() => {}); });
 
 // ---------- the city
-let world; try { const c = document.createElement('canvas'); if (!c.getContext('webgl2')) throw 0; root.classList.add('city'); world = createWorld($('#stage'), {still, small: phone()}); }
-catch (err) { root.classList.remove('city'); console.warn('City unavailable, showing the dossier.', err); }
+if (location.hash === '#dossier') $('#dossier').classList.add('open');
+await new Promise(r => { requestAnimationFrame(() => setTimeout(r)); setTimeout(r, 120); }); // let the page paint before the heavy work
+let world; try { const c = document.createElement('canvas'); if (!c.getContext('webgl2')) throw 0; root.classList.add('city','ready'); world = createWorld($('#stage'), {still, small: phone()}); }
+catch (err) { root.classList.remove('city','ready'); console.warn('City unavailable, showing the dossier.', err); }
 if (world) start();
 
 function start() {
   const panel = $('#panel'), caption = $('#caption'), pins = $('#pins'); let tour = null, timer = 0, current = null; const sound = createSound(); let trainIn = false;
-  const ready = () => root.classList.add('ready'); world.onIntro = ready; if (still) ready(); $('#skipIntro').onclick = () => world.skip();
 
   // clock starts at the time in Dubai
   const dubai = new Date(Date.now() + 4*36e5), hour = $('#hour');
@@ -229,7 +230,7 @@ function start() {
 
   // ---------- labels and clicking the model
   DISTRICTS.forEach(d => { const b = document.createElement('button'); b.textContent = d.name; b.title = d.sub; b.onclick = () => { stopTour(); visit(d.id); }; pins.append(b); d.pin = b; });
-  let n = 0; world.onFrame = () => { const quiet = current === inside || world.introRunning || !root.classList.contains('ready'), taken = [], roof = phone() ? 60 : 78, floor = root.classList.contains('away') ? innerHeight-20 : innerHeight-(phone() ? 270 : 150), right = !panel.hidden && !phone() ? innerWidth-470 : innerWidth, low = !panel.hidden && phone() ? innerHeight*.42 : floor;
+  let n = 0; world.onFrame = () => { const quiet = current === inside || world.introRunning, taken = [], roof = phone() ? 60 : 78, floor = root.classList.contains('away') ? innerHeight-20 : innerHeight-(phone() ? 270 : 150), right = !panel.hidden && !phone() ? innerWidth-470 : innerWidth, low = !panel.hidden && phone() ? innerHeight*.42 : floor;
     world.project().sort((a,b) => a.z-b.z).forEach(p => { const b = DISTRICTS.find(q => q.id === p.id).pin, w = b.offsetWidth || 110, x = p.x-w/2, y = p.y-56; const clash = taken.some(t => Math.abs(t.x-p.x) < (t.w+w)/2+6 && Math.abs(t.y-y) < 40), ok = !quiet && p.on && !clash && x > 4 && p.x+w/2 < right && y > roof && y < low; b.classList.toggle('on', ok); b.tabIndex = quiet ? -1 : 0; if (ok) taken.push({x:p.x,y,w}); b.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; });
     if (world.trainIn !== trainIn) { trainIn = world.trainIn; if (trainIn) sound.bell(); }
     if (world.S.blue && $('#stats') && !(n++ % 20)) { const s = world.stats(); $('#stats').textContent = `${s.lines.toLocaleString()} lines, ${s.calls} draw calls, ${s.fps} frames a second. Three.js, no 3D files: every shape is written in code.`; } };
@@ -237,5 +238,6 @@ function start() {
   stage.addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX-down[0],e.clientY-down[1]) < 6) { const id = world.pick(e.clientX,e.clientY); if (id) { stopTour(); visit(id); } } down = null; });
   let last = 0; stage.addEventListener('pointermove', e => { if (e.buttons || e.timeStamp-last < 60) return; last = e.timeStamp; stage.classList.toggle('hot', !!world.pick(e.clientX,e.clientY)); });
 
-  const route = () => { const h = location.hash.slice(1); if (h === 'dossier') { world.skip(); ready(); open('dossier'); } else if (PANELS[h]) { world.skip(); ready(); visit(h); } }; route(); addEventListener('hashchange', route);
+  const route = () => { const h = location.hash.slice(1); if (h === 'dossier') { world.skip(); open('dossier'); } else if (PANELS[h]) { world.skip(); visit(h); } }; route(); addEventListener('hashchange', route);
+  window.cityReady = true; window.early?.click();
 }
