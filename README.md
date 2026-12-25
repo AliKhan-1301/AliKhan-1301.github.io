@@ -1,6 +1,8 @@
-# Ali Khan / 10,000
+# A world built by Ali
 
-Portfolio of **Ali Khan**, business and data analyst in Dubai. Live at **[alikhan-1301.github.io](https://alikhan-1301.github.io)**.
+Portfolio of **Ali Khan**, business and data analyst in Dubai: a 3D city where every district opens a real project. Live at **[alikhan-1301.github.io](https://alikhan-1301.github.io)**. The code is in [`world/`](world), and it is also served at `/world/`.
+
+## The earlier site: 10,000 dots
 
 > 10,000 dots. One analyst.
 
@@ -8,8 +10,7 @@ The site is split into short pages, so visitors go straight to what they came fo
 
 | Page | What is on it |
 |---|---|
-| [Home](https://alikhan-1301.github.io/) | Who he is, direct links to the newest projects, and a card for every page |
-| [A world built by Ali](https://alikhan-1301.github.io/world/) | The portfolio as a 3D city. Every district opens a real project |
+| [Home](https://alikhan-1301.github.io/dots/) | Who he is, direct links to the newest projects, and a card for every page |
 | [Projects](https://alikhan-1301.github.io/projects/) | Ten projects, each with its findings, code and live dashboards |
 | [Experience](https://alikhan-1301.github.io/experience/) | Roles, education, skills, certifications and awards |
 | [Story](https://alikhan-1301.github.io/story/) | The 10,000-dot story (below) |

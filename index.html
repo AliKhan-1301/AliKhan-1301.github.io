@@ -1,73 +1,110 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Ali Khan, business and data analyst in Dubai: SQL, Python, Power BI and forecasting. Projects with live dashboards, experience, and a story told with 10,000 dots.">
-<meta name="theme-color" content="#f7f6f2">
-<meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121212'/%3E%3Cg fill='%23ff4f00'%3E%3Ccircle cx='20' cy='20' r='4'/%3E%3Ccircle cx='32' cy='20' r='4'/%3E%3Ccircle cx='44' cy='20' r='4'/%3E%3Ccircle cx='20' cy='32' r='4'/%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3C/g%3E%3Cg fill='%23f7f6f2'%3E%3Ccircle cx='44' cy='32' r='4'/%3E%3Ccircle cx='20' cy='44' r='4'/%3E%3Ccircle cx='32' cy='44' r='4'/%3E%3Ccircle cx='44' cy='44' r='4'/%3E%3C/g%3E%3C/svg%3E">
-<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
-<meta property="og:title" content="Ali Khan · Business & Data Analyst, Dubai">
-<meta property="og:description" content="Ali Khan, business and data analyst in Dubai: SQL, Python, Power BI and forecasting. Projects with live dashboards, experience, and a story told with 10,000 dots.">
-<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
-<title>Ali Khan · Business & Data Analyst, Dubai</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/site.css">
+<script>
+// links to the earlier one-page site (/#work, /#s3 ...) still open the right page
+{ const o = { '#work':'projects/', '#play':'play/', '#more':'play/#more', '#contact':'contact/', '#story':'story/' }[location.hash] || (/^#s[1-9]$/.test(location.hash) && 'story/' + location.hash); if (o) location.replace(o); }
+</script>
+<title>Ali Khan · Business &amp; Data Analyst, Dubai</title>
+<meta name="claude:search" content="Portfolio of Ali Khan, a business and data analyst in Dubai. An explorable 3D miniature city on a drafting table, where each district opens a real project: bank forecasting, Dubai property, electricity prices, customer segments, an AI pilot and race strategy. Visitors can take a tour, change the city's economy, or read a plain dossier with experience and contact links.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Ali Khan, business and data analyst in Dubai. Explore a miniature city built from real project data, or go straight to the dossier.">
+<link rel="canonical" href="https://alikhan-1301.github.io/"><meta property="og:title" content="Ali Khan: a world built from real project data"><meta property="og:description" content="A miniature city by a business and data analyst in Dubai. Every building is a real project."><meta property="og:type" content="website"><meta property="og:url" content="https://alikhan-1301.github.io/"><meta property="og:image" content="https://alikhan-1301.github.io/world/preview.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23E84B26'/%3E%3Cpath d='M16 5 8 27M16 5l8 22M11 19h10' stroke='%23faf7ef' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Nanum+Pen+Script&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="world/style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/utils/BufferGeometryUtils.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/geometries/RoundedBoxGeometry.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js">
+<link rel="modulepreload" href="world/scene.js">
+<link rel="modulepreload" href="world/data.js">
+<link rel="modulepreload" href="world/sound.js">
+<link rel="modulepreload" href="world/problems.js">
+<script>
+// show the page and its choices at once, and remember a click made before the city is ready
+if (window.WebGL2RenderingContext && location.hash !== '#dossier') document.documentElement.className = 'city ready';
+addEventListener('click', e => { const b = e.target.closest('#modes button, [data-open], .tools button'); if (b && !window.cityReady) window.early = b; }, true);
+</script>
 </head>
 <body>
-<header class="top g"><div class="wrap">
-  <a class="mark" href="./">ALI KHAN <i>/ 10,000</i></a>
-  <nav class="nav" aria-label="Pages"><a href="experience/">Experience</a><a href="projects/">Projects</a><a href="story/">Story</a><a href="play/">Play</a><a href="contact/">Contact</a><a href="https://alikhan-1301.github.io/Ali-Khan-CV.pdf" target="_blank" rel="noopener">CV ↗</a></nav>
-  <details class="menu"><summary>Menu</summary><nav aria-label="Pages"><a href="experience/">Experience</a><a href="projects/">Projects</a><a href="story/">Story</a><a href="play/">Play</a><a href="contact/">Contact</a><a href="https://alikhan-1301.github.io/Ali-Khan-CV.pdf" target="_blank" rel="noopener">CV ↗</a></nav></details>
-</div></header>
+<a class="skip" href="#dossier">Skip the city and read the dossier</a>
 
-<main>
-  <section class="g"><div class="wrap home hero">
-      <div class="card" data-enter>
-        <p class="kick">Business &amp; data analyst · Dubai · <b>available now</b></p>
-        <h1>10,000 dots. <em>One analyst.</em></h1>
-        <p class="lead">I'm Ali Khan, a business and data analyst in Dubai. I turn messy questions into clear numbers. The dots are the 10,000 customers from my churn model: drag across them.</p>
-        <p class="roles">Open to business analyst, BI, marketing-analytics and strategy roles in Dubai<span>SQL · Python · Power BI · Excel · Stata</span></p>
-        <div class="row"><a class="btn solid" href="projects/">See the projects</a><a class="btn" href="https://alikhan-1301.github.io/Ali-Khan-CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a><a class="btn" href="contact/">Contact</a></div>
-        <nav class="quick" aria-label="Jump to a project">
-          <p class="kick">Short on time? <b>Open a project</b></p>
-          <a href="world/"><span>A world built by Ali</span><em>3D city · explore →</em></a>
-          <a href="https://alikhan-1301.github.io/dubai-real-estate/" target="_blank" rel="noopener"><span>Dubai property market</span><em>1.8M sales · dashboard ↗</em></a>
-          <a href="https://alikhan-1301.github.io/enbd-fpa/" target="_blank" rel="noopener"><span>Emirates NBD forecast</span><em>FP&amp;A · dashboard ↗</em></a>
-          <a href="https://alikhan-1301.github.io/wakanda-command-centre/" target="_blank" rel="noopener"><span>Consulting case</span><em>Board briefing · team ↗</em></a>
-          <a href="https://alikhan-1301.github.io/global-food-delivery-analysis/dashboards/" target="_blank" rel="noopener"><span>Food delivery</span><em>8k orders · dashboard ↗</em></a>
-          <a href="https://alikhan-1301.github.io/olist-customer-segments/" target="_blank" rel="noopener"><span>Customer segmentation</span><em>93k customers · dashboard ↗</em></a>
-          <a href="https://github.com/AliKhan-1301/sql-retail-analytics" target="_blank" rel="noopener"><span>Retail analytics in SQL</span><em>11 queries · code ↗</em></a>
-          <a class="all" href="projects/"><span>All ten projects</span><em>findings on one page →</em></a>
-        </nav>
-      </div>
-    <canvas id="hc" role="img" aria-label="10,000 dots arranged as a cloud; drag across them to scatter them"></canvas>
-  </div></section>
+<section id="world" aria-label="Interactive miniature city">
+  <p id="name" aria-hidden="true">Ali Khan</p>
+  <canvas id="stage" aria-label="A miniature city on a drafting table. Every district is also listed as a button."></canvas>
+  <nav id="pins" aria-label="Districts"></nav>
 
-  <section class="s g" aria-labelledby="pages-h"><div class="wrap">
-    <div class="s-head"><p class="kick">Find your way</p><h2 id="pages-h">Pick a page. <em>No long scroll.</em></h2></div>
-    <div class="pages">
-      <a href="projects/"><p class="kick">10 analyses</p><h3>Projects</h3><p>Dubai property, an Emirates NBD forecast, customer segmentation, SQL and more, each with its findings and live dashboards.</p><span class="go">Open →</span></a>
-      <a href="experience/"><p class="kick">Career</p><h3>Experience</h3><p>Three years in a HealthTech AI startup, from research intern to the seed-raise deck. Education, skills and certifications.</p><span class="go">Open →</span></a>
-      <a href="story/"><p class="kick">2 minutes</p><h3>The story</h3><p>10,000 dots answer nine questions: churn, a fake correlation, the decoy effect and a live hypothesis test.</p><span class="go">Open →</span></a>
-      <a href="play/"><p class="kick">Interactive</p><h3>Play</h3><p>Scatter the dots, switch charts or type a word and watch them spell it. Plus the CV built three more ways.</p><span class="go">Open →</span></a>
-      <a href="contact/"><p class="kick">Available now</p><h3>Contact</h3><p>Email, LinkedIn and GitHub. Open to analyst, BI and strategy roles in Dubai.</p><span class="go">Open →</span></a>
-      <a href="https://alikhan-1301.github.io/Ali-Khan-CV.pdf" target="_blank" rel="noopener"><p class="kick">PDF</p><h3>CV</h3><p>Two pages: experience, projects, education and certifications.</p><span class="go">Download ↗</span></a>
+  <header>
+    <button id="homeBtn" class="mark">Ali Khan</button>
+    <div class="tools">
+      <label class="clock"><output id="clockText">12:00</output><span class="sr">Time of day in the city</span><input id="hour" type="range" min="0" max="23.99" step="any" value="12"></label>
+      <button id="econBtn" aria-expanded="false"><span class="wide">Run the economy</span><span class="slim">Economy</span></button>
+      <button id="apartBtn" aria-expanded="false">Take it apart</button>
+      <button id="soundBtn" aria-pressed="false">Sound off</button>
+      <button class="hire" data-open="dossier"><span class="wide">Hiring? Read the dossier</span><span class="slim">Dossier and CV</span></button>
     </div>
-  </div></section>
-</main>
+  </header>
 
-<footer class="g"><div class="wrap"><span>Ali Khan · Business &amp; Data Analyst · MBA, AI &amp; Business Analytics, Middlesex University Dubai</span><span>Churn rates approximate. Decoy data: Ariely (2008). Random walks generated live.</span></div></footer>
-<script src="assets/dots.js"></script>
-<script>
-// old one-page links (/#work, /#s3 ...) now live on their own pages
-const OLD = { '#work': 'projects/', '#play': 'play/', '#more': 'play/#more', '#contact': 'contact/', '#story': 'story/' };
-if (OLD[location.hash]) location.replace(OLD[location.hash]); else if (/^#s[1-9]$/.test(location.hash)) location.replace('story/' + location.hash);
-const hero = new Dots($('hc'), (W, H) => ({ x: 12, y: 12, w: W - 24, h: H - 24 }));
-hero.set('cloud');
-</script>
+  <div id="intro">
+    <p class="lede">I like figuring out how things work. And how to make them work better.</p>
+    <p class="hand">Dubai, UAE. Currently building my next chapter.</p>
+    <ul id="modes">
+      <li><button data-mode="sixty"><b>I have 60 seconds</b><span>A short flight past the strongest work</span></button></li>
+      <li><button data-mode="five"><b>I have 5 minutes</b><span>A guided walk, one district at a time</span></button></li>
+      <li><button data-mode="free"><b>I'm curious</b><span>Drag, zoom and click anything</span></button></li>
+      <li><button data-mode="ask"><b>I have a problem</b><span>Describe it and see a first approach</span></button></li>
+      <li><button data-mode="hire"><b>I'm hiring</b><span>Experience, projects, CV, contact</span></button></li>
+    </ul>
+    <p class="key"><span><i class="solid"></i>Solid: it happened</span> <span><i class="glass"></i>Amber glass: a forecast, or sold before it was built</span></p>
+  </div>
+
+  <aside id="panel" aria-live="polite" tabindex="-1" hidden></aside>
+  <div id="caption" role="status" hidden></div>
+</section>
+
+<main id="dossier">
+  <button class="close" data-close="dossier">Back to the city</button>
+  <div class="sheet">
+    <div class="top">
+      <h1>Ali Khan</h1>
+      <p class="role">Business and data analyst in Dubai. Nearly three years in a HealthTech AI startup, a data-science degree, and an MBA in AI and Business Analytics finishing in March 2027.</p>
+      <p class="act"><a class="btn" href="https://alikhan-1301.github.io/Ali-Khan-CV.pdf">Open CV (PDF)</a><a href="https://linkedin.com/in/ali-khan-strategy">LinkedIn</a><a href="https://github.com/AliKhan-1301">GitHub</a><a href="https://alikhan-1301.github.io/dots/">My earlier site</a><button class="copy" data-copy="khanali1942@gmail.com">khanali1942@gmail.com</button></p>
+      <p class="fit">Available now for business analyst, BI, and strategy and operations roles.</p>
+    </div>
+
+    <h2>What the work found</h2>
+    <div class="seg" id="roles" role="group" aria-label="Choose which work to show"></div>
+    <ol id="projects" aria-live="polite"></ol>
+
+    <h2>Experience</h2>
+    <div class="row"><p class="when">Jun 2022 to May 2023<br>Hyderabad, India</p><div><h3>Business Development Associate, Market Research and Analysis</h3><p>Radoratory Technologies, a HealthTech AI startup</p><ul>
+      <li>Built three-year P&amp;L projections and the pitch deck for a ₹1.5 crore seed raise, and presented to investors.</li>
+      <li>Interviewed C-suite buyers across three Indian states and turned their needs into gap analyses that set roadmap priorities.</li>
+      <li>Benchmarked 10+ competitors. Product and go-to-market teams adopted three of the openings I found.</li>
+      <li>Ran 10 to 15 product demonstrations a month and generated 150+ qualified leads at two conferences.</li></ul></div></div>
+    <div class="row"><p class="when">Oct 2020 to May 2022<br>Full-time, on site</p><div><h3>Business Development and Research Intern</h3><p>Radoratory Technologies</p><ul>
+      <li>Tracked weekly pipeline KPIs, found gaps in CRM data and introduced standard reporting templates.</li>
+      <li>Sized HealthTech and GovTech markets and wrote briefs for senior leadership.</li></ul></div></div>
+    <div class="row"><p class="when">Jun 2023 to Dec 2025<br>India</p><div><h3>Operations Support</h3><p>Family construction business</p><ul>
+      <li>Coordinated contractors and suppliers through to completion.</li><li>Kept the books, expense records and project status reports for the owner.</li></ul></div></div>
+
+    <h2>What I haven't solved</h2>
+    <div class="row"><p class="when">Dubai property</p><div><p>From 2025, my records hold more sales than the land department's own published totals, 35% more in 2025. Extra off-plan registrations probably explain it, but I haven't proved it. So I read those years as trends, not official counts.</p></div></div>
+    <div class="row"><p class="when">Race strategy</p><div><p>My model picks the right winner, but by 2.5 seconds. The real gap was 0.7. It can't see traffic, and both cars were stuck in it early on.</p></div></div>
+    <div class="row"><p class="when">Oil and inflation</p><div><p>The first regression looked convincing. A second test showed the link was most likely a coincidence. Two variables were never going to explain inflation, and the next version needs interest rates and wages.</p></div></div>
+
+    <h2>Education and recognition</h2>
+    <div class="row"><p class="when">2026 to 2027</p><div><h3>MBA, AI and Business Analytics</h3><p>Middlesex University Dubai, expected March 2027</p></div></div>
+    <div class="row"><p class="when">2018 to 2022</p><div><h3>B.Tech, Computer Science and Engineering (Data Science)</h3><p>NIIT University, India</p></div></div>
+    <div class="row"><p class="when">Recognition</p><div><ul><li>Finalist, top 4 of 25 teams, MDX Human Capital Consulting Challenge 2026.</li><li>Hult Prize regional finalist, Kuala Lumpur, 2020-21. Led the team, with a plan aiming to cut post-harvest crop loss by 30%.</li><li>Winner, B-Plan Competition, IBS Hyderabad, 2020.</li></ul></div></div>
+    <div class="row"><p class="when">Tools</p><div><p>Python (pandas, NumPy), SQL, Power BI, Excel, Tableau, Stata, Dataiku, Git and GitHub Actions.</p><p>Certified: Dataiku Core Designer, Advanced Designer and ML Practitioner. McKinsey.org Forward. Deloitte and Tata data simulations on Forage.</p></div></div>
+  </div>
+</main>
+<script type="module" src="world/app.js" onerror="document.documentElement.className=''"></script>
 </body>
 </html>
