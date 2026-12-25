@@ -202,12 +202,12 @@ function start() {
   function openApart() { stopTour(); away(true); show(inside); hash(''); $('#apartBtn').setAttribute('aria-expanded', true); }
 
   // ---------- moving around
-  function offset() { const open = !panel.hidden; world.offset(open && !phone() ? 215 : 0, open && phone() ? innerHeight*.27 : 0); }
+  function offset() { const open = !panel.hidden; world.offset(open && !phone() ? 215 : 0, phone() ? innerHeight*(open ? .27 : root.classList.contains('away') ? 0 : .17) : 0); }
   function show(p, foot='') { current?.leave?.(); current = p; panel.innerHTML = `<button class="x" aria-label="Close">×</button>${p.html()}${foot}`; panel.hidden = false; panel.scrollTop = 0; panel.style.animation = 'none'; panel.offsetWidth; panel.style.animation = ''; p.init?.(); panel.querySelector('.x').onclick = close; $('#econBtn').setAttribute('aria-expanded', p === econ); offset(); }
   function hide() { current?.leave?.(); current = null; panel.hidden = true; panel.innerHTML = ''; $('#econBtn').setAttribute('aria-expanded', false); $('#apartBtn').setAttribute('aria-expanded', false); offset(); }
   function close() { if (current === inside) return goHome(); stopTour(); hide(); hash(''); }
   function hash(h) { try { history.replaceState(null,'',h ? '#'+h : location.pathname + location.search); } catch {} }
-  function away(v) { root.classList.toggle('away', v); }
+  function away(v) { root.classList.toggle('away', v); offset(); }
   function visit(id, foot) { seen.add(id); away(true); caption.hidden = true; if (id === 'plaza') world.visit(id); else world.visit(id); show(PANELS[id], foot); hash(id); panel.focus({preventScroll:true}); foot && $$('.next button').forEach(b => b.onclick = () => step(+b.dataset.d)); }
   function goHome() { stopTour(); hide(); away(false); world.home(); hash(''); }
   function stopTour() { clearTimeout(timer); tour = null; caption.hidden = true; }
@@ -230,7 +230,7 @@ function start() {
 
   // ---------- labels and clicking the model
   DISTRICTS.forEach(d => { const b = document.createElement('button'); b.textContent = d.name; b.title = d.sub; b.onclick = () => { stopTour(); visit(d.id); }; pins.append(b); d.pin = b; });
-  let n = 0; world.onFrame = () => { const quiet = current === inside || world.introRunning, taken = [], roof = phone() ? 60 : 78, floor = root.classList.contains('away') ? innerHeight-20 : innerHeight-(phone() ? 270 : 150), right = !panel.hidden && !phone() ? innerWidth-470 : innerWidth, low = !panel.hidden && phone() ? innerHeight*.42 : floor;
+  let n = 0; world.onFrame = () => { const quiet = current === inside || world.introRunning, taken = [], roof = phone() ? 60 : 78, floor = root.classList.contains('away') ? innerHeight-20 : innerHeight-(phone() ? $('#intro').offsetHeight+8 : 150), right = !panel.hidden && !phone() ? innerWidth-470 : innerWidth, low = !panel.hidden && phone() ? innerHeight*.42 : floor;
     world.project().sort((a,b) => a.z-b.z).forEach(p => { const b = DISTRICTS.find(q => q.id === p.id).pin, w = b.offsetWidth || 110, x = p.x-w/2, y = p.y-56; const clash = taken.some(t => Math.abs(t.x-p.x) < (t.w+w)/2+6 && Math.abs(t.y-y) < 40), ok = !quiet && p.on && !clash && x > 4 && p.x+w/2 < right && y > roof && y < low; b.classList.toggle('on', ok); b.tabIndex = quiet ? -1 : 0; if (ok) taken.push({x:p.x,y,w}); b.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; });
     if (world.trainIn !== trainIn) { trainIn = world.trainIn; if (trainIn) sound.bell(); }
     if (world.S.blue && $('#stats') && !(n++ % 20)) { const s = world.stats(); $('#stats').textContent = `${s.lines.toLocaleString()} lines, ${s.calls} draw calls, ${s.fps} frames a second. Three.js, no 3D files: every shape is written in code.`; } };
@@ -239,5 +239,5 @@ function start() {
   let last = 0; stage.addEventListener('pointermove', e => { if (e.buttons || e.timeStamp-last < 60) return; last = e.timeStamp; stage.classList.toggle('hot', !!world.pick(e.clientX,e.clientY)); });
 
   const route = () => { const h = location.hash.slice(1); if (h === 'dossier') { world.skip(); open('dossier'); } else if (PANELS[h]) { world.skip(); visit(h); } }; route(); addEventListener('hashchange', route);
-  window.cityReady = true; window.early?.click();
+  offset(); window.cityReady = true; window.early?.click();
 }
